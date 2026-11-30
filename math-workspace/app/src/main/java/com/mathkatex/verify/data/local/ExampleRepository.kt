@@ -42,6 +42,7 @@ object ExampleRepository {
         exampleDao = database.exampleDao()
         practiceDao = database.practiceDao()
         ExampleImporter.importSeed(context, exampleDao!!)
+        ExampleRefBackfill.run(exampleDao!!, database.knowledgeGraphDao())
     }
 
     suspend fun getAll(): List<ExampleEntity> = withContext(Dispatchers.IO) {
@@ -50,6 +51,74 @@ object ExampleRepository {
 
     suspend fun byKnowledge(title: String): List<ExampleEntity> = withContext(Dispatchers.IO) {
         exampleDao?.byKnowledge(title) ?: emptyList()
+    }
+
+    suspend fun byKnowledgeRef(knowledgeId: String): List<ExampleEntity> = withContext(Dispatchers.IO) {
+        exampleDao?.byKnowledgeRef(knowledgeId) ?: emptyList()
+    }
+
+    suspend fun byModel(modelName: String): List<ExampleEntity> = withContext(Dispatchers.IO) {
+        exampleDao?.byModel(modelName) ?: emptyList()
+    }
+
+    suspend fun bySource(source: String): List<ExampleEntity> = withContext(Dispatchers.IO) {
+        exampleDao?.bySource(source) ?: emptyList()
+    }
+
+    suspend fun variantsOf(parentId: String): List<ExampleEntity> = withContext(Dispatchers.IO) {
+        exampleDao?.variantsOf(parentId) ?: emptyList()
+    }
+
+    suspend fun modelNames(): List<String> = withContext(Dispatchers.IO) {
+        exampleDao?.allModelNames() ?: emptyList()
+    }
+
+    suspend fun knowledgeRefs(exampleId: String): List<ExampleKnowledgeRefEntity> = withContext(Dispatchers.IO) {
+        exampleDao?.knowledgeRefs(exampleId) ?: emptyList()
+    }
+
+    suspend fun modelRefs(exampleId: String): List<ExampleModelRefEntity> = withContext(Dispatchers.IO) {
+        exampleDao?.modelRefs(exampleId) ?: emptyList()
+    }
+
+    suspend fun existsByQuestion(question: String): Boolean = withContext(Dispatchers.IO) {
+        exampleDao?.findByQuestion(question) != null
+    }
+
+    suspend fun findByQuestion(question: String): ExampleEntity? = withContext(Dispatchers.IO) {
+        exampleDao?.findByQuestion(question)
+    }
+
+    /** 新增例题并写入多知识点/多题型关系；composite 按关联知识点数量估算。 */
+    suspend fun add(
+        example: ExampleEntity,
+        knowledgeIds: List<String>,
+        primaryKnowledgeId: String,
+        modelNames: List<String>,
+    ): Boolean = withContext(Dispatchers.IO) {
+        val dao = exampleDao ?: return@withContext false
+        if (dao.findByQuestion(example.question) != null) return@withContext false
+        val distinctKnowledge = knowledgeIds.filter { it.isNotBlank() }.distinct()
+        dao.insertAll(
+            listOf(
+                example.copy(
+                    knowledgeId = primaryKnowledgeId,
+                    composite = maxOf(1, distinctKnowledge.size),
+                    createdAt = if (example.createdAt == 0L) System.currentTimeMillis() else example.createdAt,
+                ),
+            ),
+        )
+        if (distinctKnowledge.isNotEmpty()) {
+            dao.insertKnowledgeRefs(
+                distinctKnowledge.map {
+                    ExampleKnowledgeRefEntity(example.id, it, isPrimary = it == primaryKnowledgeId)
+                },
+            )
+        }
+        if (modelNames.isNotEmpty()) {
+            dao.insertModelRefs(modelNames.distinct().map { ExampleModelRefEntity(example.id, it) })
+        }
+        true
     }
 
     suspend fun wrongExamples(): List<ExampleEntity> = withContext(Dispatchers.IO) {

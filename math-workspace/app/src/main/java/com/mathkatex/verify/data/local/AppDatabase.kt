@@ -21,8 +21,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         MasteryEntity::class,
         ReviewItemEntity::class,
         PhotoSolveRecordEntity::class,
+        ExampleKnowledgeRefEntity::class,
+        ExampleModelRefEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -151,6 +153,39 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** v6 -> v7：例题多知识点/多题型关系 + 变式元数据。 */
+        private val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `example_knowledge_refs` (" +
+                        "`exampleId` TEXT NOT NULL, `knowledgeId` TEXT NOT NULL, " +
+                        "`isPrimary` INTEGER NOT NULL, `weight` REAL NOT NULL, " +
+                        "PRIMARY KEY(`exampleId`, `knowledgeId`))",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_example_knowledge_refs_knowledgeId` " +
+                        "ON `example_knowledge_refs` (`knowledgeId`)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `example_model_refs` (" +
+                        "`exampleId` TEXT NOT NULL, `modelName` TEXT NOT NULL, `confidence` REAL NOT NULL, " +
+                        "PRIMARY KEY(`exampleId`, `modelName`))",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_example_model_refs_modelName` " +
+                        "ON `example_model_refs` (`modelName`)",
+                )
+                db.execSQL("ALTER TABLE examples ADD COLUMN parentId TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE examples ADD COLUMN imagePath TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE examples ADD COLUMN composite INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE examples ADD COLUMN reviewStatus TEXT NOT NULL DEFAULT 'none'")
+                db.execSQL("ALTER TABLE examples ADD COLUMN genModel TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE examples ADD COLUMN reviewModel TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE examples ADD COLUMN reviewRounds INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE examples ADD COLUMN createdAt INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -158,7 +193,10 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "math_app.db",
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                    .addMigrations(
+                        MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4,
+                        MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
+                    )
                     .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance

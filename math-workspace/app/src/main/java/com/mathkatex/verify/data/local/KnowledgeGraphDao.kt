@@ -58,6 +58,9 @@ interface KnowledgeGraphDao {
     @Query("SELECT * FROM knowledge_models WHERE knowledgeId = :id")
     suspend fun modelsOf(id: String): List<KnowledgeModelEntity>
 
+    @Query("SELECT * FROM knowledge_models")
+    suspend fun allModels(): List<KnowledgeModelEntity>
+
     @Query("SELECT COUNT(*) FROM knowledge_edges")
     suspend fun edgeCount(): Int
 

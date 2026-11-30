@@ -48,7 +48,10 @@ import com.mathkatex.verify.screens.MarkdownWebView
 import com.mathkatex.verify.data.SettingsManager
 import com.mathkatex.verify.data.local.KnowledgeEntity
 import com.mathkatex.verify.data.local.KnowledgeRepository
+import com.mathkatex.verify.data.service.VariantJobManager
 import com.mathkatex.verify.data.local.PhotoSolveRecordEntity
+import com.mathkatex.verify.data.local.ExampleEntity
+import com.mathkatex.verify.data.local.ExampleRepository
 import com.mathkatex.verify.data.local.PhotoSolveRepository
 import com.mathkatex.verify.data.service.LLMService
 import com.google.gson.Gson
@@ -66,17 +69,6 @@ private const val MAX_IMAGE_DIMENSION = 1600
 // JPEG 压缩质量
 private const val JPEG_QUALITY = 85
 
-/** 结构化输出提示词：App 直接渲染成卡片，解析失败再退回 Markdown。 */
-private const val STRUCTURED_SOLVE_PROMPT = """你是一位耐心的初中数学老师。请先识别图片中的数学题目，再检查学生的解答。
-只输出一个 JSON 对象，不要用代码块包裹，字段如下：
-{"verdict":"对/错/部分对/未完成","question":"题干（LaTeX）","knowledge":["知识点1","知识点2"],"stuck":"卡在哪一步（一句话）","hints":["解题引导1","解题引导2","解题引导3"],"steps":["完整解析步骤1","步骤2"],"answer":"最终答案（LaTeX）"}
-要求：
-1. hints 必须是 3 条分步「解题引导」：第 1 条引导观察结构/定位考点；第 2 条引导关键一步怎么想（可给式子方向，不直接给结果）；第 3 条提醒易错点和检查方法。不要直接给最终答案。
-2. JSON 字符串里的 LaTeX 反斜杠必须转义（例如 \frac{1}{3}），否则会解析失败。
-3. 所有字段都要输出，不能返回空对象；识别不了时 question 写“无法识别题目”。
-4. steps 给完整解析，answer 给最终答案。
-5. 遇到表格必须用 Markdown 表格（第二行 `|---|---|` 分隔），不要输出只有竖线没有分隔行的文本。"""
-
 sealed class PhotoSolveStep {
     object Idle : PhotoSolveStep()
     object ImageSelected : PhotoSolveStep()
@@ -92,13 +84,15 @@ data class StructuredSolution(
     val stuck: String? = null,
     val hints: List<String> = emptyList(),
     val steps: List<String> = emptyList(),
+    val check: String? = null,
     val answer: String? = null
 )
 
 /** 结构化结果是否真的有内容（防止模型返回空对象时渲染成空白卡片）。 */
 fun StructuredSolution.hasContent(): Boolean =
     !verdict.isNullOrBlank() || !question.isNullOrBlank() || knowledge.isNotEmpty() ||
-        !stuck.isNullOrBlank() || hints.isNotEmpty() || steps.isNotEmpty() || !answer.isNullOrBlank()
+        !stuck.isNullOrBlank() || hints.isNotEmpty() || steps.isNotEmpty() ||
+        !check.isNullOrBlank() || !answer.isNullOrBlank()
 
 data class SolveResult(
     val rawResponse: String,
@@ -126,6 +120,9 @@ fun PhotoSolveScreen(
     var knowledgeDialog by remember { mutableStateOf<KnowledgeEntity?>(null) }
     var photoRecordId by remember { mutableStateOf<String?>(null) }
     var photoFavorited by remember { mutableStateOf(false) }
+    var showAddToLibrary by remember { mutableStateOf(false) }
+    var variantParent by remember { mutableStateOf<ExampleEntity?>(null) }
+    var showVariantHint by remember { mutableStateOf(false) }
     var selectedBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var selectedImageUri by remember { mutableStateOf<Uri?>(null) }
     var hasCameraPermission by remember {
@@ -449,7 +446,7 @@ fun PhotoSolveScreen(
                             val usePrompt = if (SettingsManager.photoPromptEnabled) {
                                 SettingsManager.photoPrompt
                             } else {
-                                STRUCTURED_SOLVE_PROMPT
+                                SettingsManager.DEFAULT_PHOTO_PROMPT
                             }
 
                             val apiResult = llmService.analyzeMathImage(
@@ -691,21 +688,21 @@ fun PhotoSolveScreen(
                                             modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp)
                                         )
                                     }
-                                    if (structured.steps.isNotEmpty() || structured.answer != null) {
+                                    if (structured.steps.isNotEmpty() || structured.check != null || structured.answer != null) {
                                         Spacer(Modifier.height(14.dp))
                                         OutlinedButton(
                                             onClick = { showFullSolution = !showFullSolution },
                                             modifier = Modifier.fillMaxWidth(),
                                             shape = RoundedCornerShape(14.dp)
                                         ) {
-                                            Text(if (showFullSolution) "收起完整解析" else "看完整解析", fontSize = 13.sp)
+                                            Text(if (showFullSolution) "收起引导步骤" else "看详细引导步骤", fontSize = 13.sp)
                                         }
                                         if (showFullSolution) {
                                             val md = buildString {
                                                 structured.steps.forEachIndexed { i, step ->
                                                     append("**第 ${i + 1} 步**：").append(step.replace("\\n", "\n")).append("\n\n")
                                                 }
-                                                structured.answer?.let { append("**答案**：").append(it) }
+                                                (structured.check ?: structured.answer)?.let { append("**自查**：").append(it) }
                                             }
                                             Spacer(Modifier.height(8.dp))
                                             MarkdownWebView(
@@ -717,11 +714,29 @@ fun PhotoSolveScreen(
                                 }
 
                                 Spacer(modifier = Modifier.height(16.dp))
+                                Button(
+                                    onClick = { showVariantHint = true },
+                                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary)
+                                ) {
+                                    Text("举一反三 · 生成同类题", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                }
+
+                                Spacer(modifier = Modifier.height(10.dp))
 
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
+                                    OutlinedButton(
+                                        onClick = { showAddToLibrary = true },
+                                        modifier = Modifier.weight(1f).height(42.dp),
+                                        shape = RoundedCornerShape(12.dp),
+                                        contentPadding = PaddingValues(0.dp)
+                                    ) {
+                                        Text("加入题库", fontSize = 12.sp)
+                                    }
                                     OutlinedButton(
                                         onClick = {
                                             currentStep = PhotoSolveStep.Idle
@@ -730,21 +745,16 @@ fun PhotoSolveScreen(
                                             selectedImageUri = null
                                             result = null
                                         },
-                                        modifier = Modifier.weight(1f),
-                                        shape = RoundedCornerShape(14.dp)
+                                        modifier = Modifier.weight(1f).height(42.dp),
+                                        shape = RoundedCornerShape(12.dp),
+                                        contentPadding = PaddingValues(0.dp)
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Refresh,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Text("重新拍照", color = colors.text2)
+                                        Text("重新拍照", fontSize = 12.sp, color = colors.text2)
                                     }
 
-                                    Button(
+                                    OutlinedButton(
                                         onClick = {
-                                            val current = result ?: return@Button
+                                            val current = result ?: return@OutlinedButton
                                             val id = photoRecordId ?: ("PHOTO_" + System.currentTimeMillis()).also { photoRecordId = it }
                                             scope.launch {
                                                 val imagePath = withContext(Dispatchers.IO) {
@@ -781,19 +791,11 @@ fun PhotoSolveScreen(
                                             }
                                         },
                                         enabled = !photoFavorited,
-                                        modifier = Modifier.weight(1f),
-                                        shape = RoundedCornerShape(14.dp),
-                                        colors = ButtonDefaults.buttonColors(
-                                            containerColor = colors.primary
-                                        )
+                                        modifier = Modifier.weight(1f).height(42.dp),
+                                        shape = RoundedCornerShape(12.dp),
+                                        contentPadding = PaddingValues(0.dp)
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Save,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Text(if (photoFavorited) "已收藏" else "收藏")
+                                        Text(if (photoFavorited) "已收藏" else "收藏", fontSize = 12.sp)
                                     }
                                 }
                             }
@@ -803,6 +805,73 @@ fun PhotoSolveScreen(
                 else -> {}
             }
         }
+    }
+
+    if (showAddToLibrary) {
+        val s = result?.structured
+        AddToLibraryDialog(
+            initialQuestion = s?.question ?: result?.rawResponse?.take(1200) ?: "",
+            initialKnowledge = s?.knowledge.orEmpty(),
+            initialModels = emptyList(),
+            onDismiss = { showAddToLibrary = false },
+            onConfirm = { q, kn, md, diff ->
+                showAddToLibrary = false
+                scope.launch {
+                    val id = photoRecordId ?: ("PHOTO_" + System.currentTimeMillis()).also { photoRecordId = it }
+                    val imagePath = PhotoExampleFactory.savePhoto(context, selectedBitmap, id)
+                    val example = PhotoExampleFactory.ensure(
+                        id = id,
+                        knowledge = kn,
+                        question = q,
+                        check = s?.check ?: s?.answer.orEmpty(),
+                        steps = s?.steps.orEmpty(),
+                        imagePath = imagePath,
+                        models = md,
+                    )
+                    ExampleRepository.add(
+                        example = example.copy(difficulty = diff, source = "photo"),
+                        knowledgeIds = kn.mapNotNull { KnowledgeRepository.resolveKnowledgeId(it) },
+                        primaryKnowledgeId = kn.firstOrNull()?.let { KnowledgeRepository.resolveKnowledgeId(it) } ?: "",
+                        modelNames = md,
+                    )
+                    Toast.makeText(context, "已加入例题库", Toast.LENGTH_SHORT).show()
+                }
+            },
+        )
+    }
+
+    if (showVariantHint) {
+        AlertDialog(
+            onDismissRequest = { showVariantHint = false },
+            title = { Text("举一反三") },
+            text = {
+                Text(
+                    "会用两个模型生成并审查 1 道变式题，预计 1-3 分钟。\n可以离开这个页面，完成后自动加入例题库并通知你。",
+                    fontSize = 13.sp,
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showVariantHint = false
+                    val s = result?.structured ?: return@TextButton
+                    scope.launch {
+                        val id = photoRecordId ?: ("PHOTO_" + System.currentTimeMillis()).also { photoRecordId = it }
+                        val imagePath = PhotoExampleFactory.savePhoto(context, selectedBitmap, id)
+                        val parent = PhotoExampleFactory.ensure(
+                            id = id,
+                            knowledge = s.knowledge,
+                            question = s.question ?: "",
+                            check = s.check ?: s.answer.orEmpty(),
+                            steps = s.steps,
+                            imagePath = imagePath,
+                        )
+                        VariantJobManager.launch(context, parent)
+                        Toast.makeText(context, "已开始生成，可离开页面", Toast.LENGTH_SHORT).show()
+                    }
+                }) { Text("开始生成") }
+            },
+            dismissButton = { TextButton(onClick = { showVariantHint = false }) { Text("取消") } },
+        )
     }
 
     knowledgeDialog?.let { entity ->
@@ -954,6 +1023,7 @@ private fun parseStructuredSolution(raw: String): StructuredSolution? {
             stuck = str("stuck", "卡点", "错误"),
             hints = list("hints", "引导问题", "提示"),
             steps = list("steps", "解析", "步骤"),
+            check = str("check", "自查", "验证"),
             answer = str("answer", "答案"),
         ).takeIf { it.hasContent() }?.let { repairLatex(it) }
     } catch (e: Exception) {
@@ -977,6 +1047,7 @@ private fun repairLatex(s: StructuredSolution): StructuredSolution {
         stuck = s.stuck?.let(::fix),
         hints = s.hints.map(::fix),
         steps = s.steps.map(::fix),
+        check = s.check?.let(::fix),
         answer = s.answer?.let(::fix),
     )
 }

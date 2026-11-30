@@ -69,9 +69,9 @@ class MainActivity : ComponentActivity() {
         SettingsManager.init(applicationContext)
         LogFileManager.init(applicationContext)
         lifecycleScope.launchWhenStarted {
-            KnowledgeRepository.init(applicationContext)
-            // 启动即灌例题，保证知识详情能立刻看到相关例题
+            // 例题先落库，图谱导入后再补关系，保证首次启动就能用上多知识点/题型
             ExampleRepository.init(applicationContext)
+            KnowledgeRepository.init(applicationContext)
             LearningRepository.init(applicationContext)
         }
 

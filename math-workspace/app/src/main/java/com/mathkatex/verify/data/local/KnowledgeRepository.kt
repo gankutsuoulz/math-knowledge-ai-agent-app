@@ -153,6 +153,14 @@ object KnowledgeRepository {
         emptyList()
     }
 
+    /** 19 个题型模型名（来自知识图谱）。 */
+    suspend fun modelNames(): List<String> = try {
+        withContext(Dispatchers.IO) { graphDao?.allModels()?.map { it.modelName }?.distinct()?.sorted() ?: emptyList() }
+    } catch (e: Exception) {
+        Log.e("KnowledgeRepo", "modelNames failed", e)
+        emptyList()
+    }
+
     suspend fun getById(id: String): KnowledgeEntity? = try {
         withContext(Dispatchers.IO) { requireDao().getById(id) }
     } catch (e: Exception) {

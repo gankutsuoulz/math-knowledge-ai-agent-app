@@ -31,11 +31,6 @@ fun FormulaConvertScreen() {
 }
 
 @Composable
-fun LibraryScreen() {
-    Placeholder(icon = Icons.Default.LibraryBooks, text = "例题库管理功能开发中...")
-}
-
-@Composable
 fun SearchScreen() {
     Placeholder(icon = Icons.Default.Search, text = "搜索功能开发中...")
 }

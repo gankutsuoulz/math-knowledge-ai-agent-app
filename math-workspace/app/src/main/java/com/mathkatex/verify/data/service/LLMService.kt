@@ -121,18 +121,13 @@ class LLMService {
         }
 
         return try {
-            val systemPrompt = """你是一个专业的数学解题助手，专门帮助学生解决数学问题。
-请仔细分析图片中的数学题目，给出：
-1. 题目的文字描述（如果图片中的题目不够清晰，根据图像推断）
-2. 解题步骤（分步说明，每步都要清晰）
-3. 最终答案
-
-请用清晰的结构回答，使用中文。"""
+            val systemPrompt = """你是数学引导助手，只做引导，不给出答案或完整解答。
+请给出：1. 题目描述（不清时按图推断）；2. 分步引导（每步说明思路和依据，计算留给学生）；3. 自查方法。用中文。"""
 
             val userPrompt = if (prompt.isNotEmpty()) {
                 prompt
             } else {
-                "请仔细分析这张图片中的数学题目，给出完整的解题步骤和答案。"
+                "请识别这张图片中的数学题目，只给出分步引导和自查方法，不要直接给出答案。"
             }
 
             val messagesJson = buildVisionMessagesJson(systemPrompt, userPrompt, cleanBase64)
@@ -177,7 +172,7 @@ class LLMService {
             val messagesArray = JsonArray().apply {
                 add(JsonObject().apply {
                     addProperty("role", "system")
-                    addProperty("content", "你是一个专业的数学解题助手。")
+                    addProperty("content", "你是一个专业的数学引导助手，只做引导，不直接给出答案。")
                 })
                 add(JsonObject().apply {
                     addProperty("role", "user")
@@ -194,6 +189,59 @@ class LLMService {
 
             val response = sendRequest(jsonBody)
             return parseResponse(response)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /**
+     * 指定配置的一次性对话（举一反三用：生成/审查各自独立上下文，不复用会话）。
+     */
+    suspend fun chatWithConfig(
+        baseUrl: String,
+        apiKey: String,
+        model: String,
+        systemPrompt: String,
+        userPrompt: String,
+        temperature: Double = 0.7,
+        maxTokens: Int = 4096,
+    ): Result<String> = withContext(Dispatchers.IO) {
+        if (apiKey.isBlank()) return@withContext Result.failure(Exception("未配置 API Key"))
+        val messages = JsonArray().apply {
+            add(JsonObject().apply {
+                addProperty("role", "system")
+                addProperty("content", systemPrompt)
+            })
+            add(JsonObject().apply {
+                addProperty("role", "user")
+                addProperty("content", userPrompt)
+            })
+        }
+        val body = JsonObject().apply {
+            addProperty("model", model)
+            add("messages", messages)
+            addProperty("temperature", temperature)
+            addProperty("max_tokens", maxTokens)
+        }.toString()
+        val request = Request.Builder()
+            .url(baseUrl.trim().trimEnd('/') + "/chat/completions")
+            .addHeader("Authorization", "Bearer $apiKey")
+            .addHeader("Content-Type", "application/json")
+            .post(body.toRequestBody("application/json".toMediaType()))
+            .build()
+        try {
+            HttpClientProvider.client.newCall(request).execute().use { resp ->
+                val text = resp.body?.string().orEmpty()
+                if (!resp.isSuccessful) return@withContext Result.failure(Exception("HTTP ${resp.code}"))
+                val content = try {
+                    com.google.gson.JsonParser.parseString(text).asJsonObject
+                        .getAsJsonArray("choices").firstOrNull()?.asJsonObject
+                        ?.getAsJsonObject("message")?.getAsJsonPrimitive("content")?.asString
+                } catch (e: Exception) {
+                    null
+                }
+                if (content.isNullOrBlank()) Result.failure(Exception("返回内容为空")) else Result.success(content)
+            }
         } catch (e: Exception) {
             Result.failure(e)
         }

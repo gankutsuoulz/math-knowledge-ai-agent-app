@@ -430,6 +430,12 @@ private fun buildRenderScript(): String {
 }
 
 @SuppressLint("SetJavaScriptEnabled")
+private fun normalizeMathDelimiters(md: String): String = md
+    .replace("\\[", "$$")
+    .replace("\\]", "$$")
+    .replace("\\(", "$")
+    .replace("\\)", "$")
+
 @Composable
 fun MarkdownWebView(
     markdown: String,
@@ -439,7 +445,9 @@ fun MarkdownWebView(
 ) {
     val colors = LocalAppColors.current
     val dark = colors.background.luminance() < 0.5f
-    val html = remember(markdown, dark, interactive) { buildFullHtml(markdown, dark) }
+    // 兼容 \(...\) / \[...\] 这类模型常用但 KaTeX 默认不认的定界符
+    val normalized = remember(markdown) { normalizeMathDelimiters(markdown) }
+    val html = remember(normalized, dark, interactive) { buildFullHtml(normalized, dark) }
 
     AndroidView(
         factory = { context ->

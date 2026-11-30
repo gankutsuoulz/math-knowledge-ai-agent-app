@@ -25,6 +25,19 @@ object SettingsManager {
     private const val KEY_DEEPSEEK_MODEL = "deepseek_model"
     private const val KEY_DEEPSEEK_BASE_URL = "deepseek_base_url"
 
+    // 主力分析模型（拍照解析默认）
+    private const val KEY_PRIMARY_API_KEY = "primary_api_key"
+    private const val KEY_PRIMARY_MODEL = "primary_model"
+    private const val KEY_PRIMARY_BASE_URL = "primary_base_url"
+
+    // 复杂分析模型（长题 / 多步推理）
+    private const val KEY_COMPLEX_API_KEY = "complex_api_key"
+    private const val KEY_COMPLEX_MODEL = "complex_model"
+    private const val KEY_COMPLEX_BASE_URL = "complex_base_url"
+
+    // 双模型迁移标记
+    private const val KEY_MIGRATED_DUAL = "migrated_dual_model"
+
     // 拍照解题自定义提示词
     private const val KEY_PHOTO_PROMPT = "photo_prompt"
     private const val KEY_PHOTO_PROMPT_ENABLED = "photo_prompt_enabled"
@@ -35,12 +48,54 @@ object SettingsManager {
     private const val DEFAULT_XIAOMI_BASE_URL = "https://api.xiaomimimo.com/v1"
     private const val DEFAULT_DEEPSEEK_MODEL = "deepseek-chat"
     private const val DEFAULT_DEEPSEEK_BASE_URL = "https://api.deepseek.com"
-    private const val DEFAULT_PHOTO_PROMPT = "请仔细分析这张图片中的数学题目，给出完整的解题步骤和最终答案。"
+    const val DEFAULT_PHOTO_PROMPT = """你是耐心的初中数学老师，只引导、不给答案。识别题目并判断卡点后，只输出一个 JSON 对象（不用代码块）：
+{"verdict":"对/错/部分对/未完成","question":"题干（LaTeX）","knowledge":["知识点"],"stuck":"卡点","hints":["引导1","引导2","引导3"],"steps":["引导步骤1","步骤2"],"check":"自查方法"}
+1. 不给最终答案，也不给可整段照抄的解答；
+2. hints 三条：定位考点 → 关键一步怎么想（给方向不给结果）→ 易错点与检查；
+3. steps≥3 步：每步写做什么、依据什么、怎么判断做对，计算留给学生；
+4. check 只写自查方法；LaTeX 反斜杠转义；字段不可为空，识别不了写“无法识别题目”；表格用 Markdown。"""
 
     private lateinit var prefs: SharedPreferences
 
     fun init(context: Context) {
         prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        migrateLegacyConfig()
+    }
+
+    /**
+     * 老版本只有 Xiaomi/DeepSeek 单 Provider 配置；升级到双模型后设置页读的是 primary/complex，
+     * 不做迁移就会显示为空。只在首次迁移时补一次，之后用户清空也尊重用户选择。
+     */
+    private fun migrateLegacyConfig() {
+        if (prefs.getBoolean(KEY_MIGRATED_DUAL, false)) return
+        val editor = prefs.edit()
+        val legacyXiaomiKey = prefs.getString(KEY_XIAOMI_API_KEY, "").orEmpty()
+        val legacyDeepseekKey = prefs.getString(KEY_DEEPSEEK_API_KEY, "").orEmpty()
+        if (prefs.getString(KEY_PRIMARY_API_KEY, "").isNullOrBlank() && legacyXiaomiKey.isNotBlank()) {
+            editor.putString(KEY_PRIMARY_API_KEY, legacyXiaomiKey)
+            editor.putString(
+                KEY_PRIMARY_MODEL,
+                prefs.getString(KEY_XIAOMI_VISION_MODEL, DEFAULT_XIAOMI_VISION_MODEL)
+                    ?: DEFAULT_XIAOMI_VISION_MODEL
+            )
+            editor.putString(
+                KEY_PRIMARY_BASE_URL,
+                prefs.getString(KEY_XIAOMI_BASE_URL, DEFAULT_XIAOMI_BASE_URL) ?: DEFAULT_XIAOMI_BASE_URL
+            )
+        }
+        if (prefs.getString(KEY_COMPLEX_API_KEY, "").isNullOrBlank() && legacyDeepseekKey.isNotBlank()) {
+            editor.putString(KEY_COMPLEX_API_KEY, legacyDeepseekKey)
+            editor.putString(
+                KEY_COMPLEX_MODEL,
+                prefs.getString(KEY_DEEPSEEK_MODEL, DEFAULT_DEEPSEEK_MODEL) ?: DEFAULT_DEEPSEEK_MODEL
+            )
+            editor.putString(
+                KEY_COMPLEX_BASE_URL,
+                prefs.getString(KEY_DEEPSEEK_BASE_URL, DEFAULT_DEEPSEEK_BASE_URL) ?: DEFAULT_DEEPSEEK_BASE_URL
+            )
+        }
+        editor.putBoolean(KEY_MIGRATED_DUAL, true)
+        editor.apply()
     }
 
     // ========== Provider 切换 ==========
@@ -96,6 +151,35 @@ object SettingsManager {
         get() = prefs.getString(KEY_DEEPSEEK_BASE_URL, DEFAULT_DEEPSEEK_BASE_URL) ?: DEFAULT_DEEPSEEK_BASE_URL
         set(value) = prefs.edit().putString(KEY_DEEPSEEK_BASE_URL, value).apply()
 
+    // ========== 双模型：主力 / 复杂 ==========
+
+    var primaryApiKey: String
+        get() = prefs.getString(KEY_PRIMARY_API_KEY, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_PRIMARY_API_KEY, value).apply()
+
+    var primaryModel: String
+        get() = prefs.getString(KEY_PRIMARY_MODEL, DEFAULT_XIAOMI_VISION_MODEL) ?: DEFAULT_XIAOMI_VISION_MODEL
+        set(value) = prefs.edit().putString(KEY_PRIMARY_MODEL, value).apply()
+
+    var primaryBaseUrl: String
+        get() = prefs.getString(KEY_PRIMARY_BASE_URL, DEFAULT_XIAOMI_BASE_URL) ?: DEFAULT_XIAOMI_BASE_URL
+        set(value) = prefs.edit().putString(KEY_PRIMARY_BASE_URL, value).apply()
+
+    var complexApiKey: String
+        get() = prefs.getString(KEY_COMPLEX_API_KEY, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_COMPLEX_API_KEY, value).apply()
+
+    var complexModel: String
+        get() = prefs.getString(KEY_COMPLEX_MODEL, "deepseek-chat") ?: "deepseek-chat"
+        set(value) = prefs.edit().putString(KEY_COMPLEX_MODEL, value).apply()
+
+    var complexBaseUrl: String
+        get() = prefs.getString(KEY_COMPLEX_BASE_URL, DEFAULT_DEEPSEEK_BASE_URL) ?: DEFAULT_DEEPSEEK_BASE_URL
+        set(value) = prefs.edit().putString(KEY_COMPLEX_BASE_URL, value).apply()
+
+    /** 主力模型是否已配置（有 Key 就算）。 */
+    fun hasPrimaryConfig(): Boolean = primaryApiKey.isNotBlank()
+
     // ========== 拍照解题 ==========
 
     var photoPrompt: String
@@ -115,6 +199,13 @@ object SettingsManager {
      * 根据当前选中的 Provider 获取完整的配置信息（纯文本模型）
      */
     fun getActiveLLMConfig(): LLMConfig {
+        // 新配置优先：复杂模型已配置则用它，否则回落到主力模型
+        if (complexApiKey.isNotBlank()) {
+            return LLMConfig(apiKey = complexApiKey, model = complexModel, baseUrl = complexBaseUrl)
+        }
+        if (primaryApiKey.isNotBlank()) {
+            return LLMConfig(apiKey = primaryApiKey, model = primaryModel, baseUrl = primaryBaseUrl)
+        }
         return when (provider) {
             "DEEPSEEK" -> LLMConfig(
                 apiKey = deepseekApiKey,
@@ -134,6 +225,10 @@ object SettingsManager {
      * 小米 Mimo 的视觉模型与纯文本模型不同
      */
     fun getVisionLLMConfig(): LLMConfig {
+        // 拍照解析固定走主力模型
+        if (primaryApiKey.isNotBlank()) {
+            return LLMConfig(apiKey = primaryApiKey, model = primaryModel, baseUrl = primaryBaseUrl)
+        }
         return when (provider) {
             "DEEPSEEK" -> LLMConfig(
                 apiKey = deepseekApiKey,

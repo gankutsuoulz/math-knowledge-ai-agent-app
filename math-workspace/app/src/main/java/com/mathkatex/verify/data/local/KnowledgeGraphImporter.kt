@@ -119,7 +119,10 @@ object KnowledgeGraphImporter {
             graphDao.clearModels()
             if (models.isNotEmpty()) graphDao.insertModels(models.distinctBy { it.modelName to it.knowledgeId })
 
-            // 6) 例题回填 knowledgeId
+            // 6.5) 例题关系回填（已有例题时提前补，幂等）
+            ExampleRefBackfill.run(exampleDao, graphDao)
+
+            // 7) 例题回填 knowledgeId
             graph.examples.orEmpty().forEach { e ->
                 val eid = e.exampleId; val kid = e.knowledgeId
                 if (!eid.isNullOrEmpty() && !kid.isNullOrEmpty()) {

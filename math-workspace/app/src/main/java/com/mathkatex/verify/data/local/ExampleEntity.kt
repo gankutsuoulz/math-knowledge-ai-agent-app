@@ -1,5 +1,6 @@
 package com.mathkatex.verify.data.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -21,4 +22,20 @@ data class ExampleEntity(
     val type: String = "choice",
     val options: String = "[]",
     val knowledgeId: String = "",
+    @ColumnInfo(defaultValue = "")
+    val parentId: String = "",
+    @ColumnInfo(defaultValue = "")
+    val imagePath: String = "",
+    @ColumnInfo(defaultValue = "0")
+    val composite: Int = 0,
+    @ColumnInfo(defaultValue = "none")
+    val reviewStatus: String = "none",
+    @ColumnInfo(defaultValue = "")
+    val genModel: String = "",
+    @ColumnInfo(defaultValue = "")
+    val reviewModel: String = "",
+    @ColumnInfo(defaultValue = "0")
+    val reviewRounds: Int = 0,
+    @ColumnInfo(defaultValue = "0")
+    val createdAt: Long = 0L,
 )
