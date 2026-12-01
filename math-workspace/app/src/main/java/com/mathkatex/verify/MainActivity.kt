@@ -50,9 +50,6 @@ import com.mathkatex.verify.screens.LibraryScreen
 import com.mathkatex.verify.screens.MineScreen
 import com.mathkatex.verify.screens.PhotoSolveScreen
 import com.mathkatex.verify.screens.RegionSelectScreen
-import com.mathkatex.verify.screens.PathsScreen
-import com.mathkatex.verify.screens.ReportScreen
-import com.mathkatex.verify.screens.ReviewScreen
 import com.mathkatex.verify.screens.PracticeScreen
 import com.mathkatex.verify.screens.SearchScreen
 import com.mathkatex.verify.screens.SettingsScreen
@@ -102,9 +99,6 @@ sealed class Screen(val route: String, val title: String) {
     object ErrorGuide : Screen("error_guide", "错误辅导")
     object FormulaConvert : Screen("formula_convert", "拍照转公式")
     object Mine : Screen("mine", "我的")
-    object Review : Screen("review", "今日复习")
-    object Report : Screen("report", "学习报告")
-    object Paths : Screen("paths", "专题路径")
     object Settings : Screen("settings", "设置")
 }
 
