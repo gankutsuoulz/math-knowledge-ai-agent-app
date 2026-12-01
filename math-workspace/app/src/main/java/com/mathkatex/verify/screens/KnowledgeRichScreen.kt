@@ -1,6 +1,5 @@
 package com.mathkatex.verify.screens
 
-import android.graphics.Color as AndroidColor
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -22,6 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -34,16 +35,14 @@ import com.mathkatex.verify.data.local.RichPoint
 import com.mathkatex.verify.ui.theme.LocalAppColors
 
 private const val KATEX_BASE = "file:///android_asset/katex"
-private val PAGE_BG = Color(0xFFF4F7FB)
-
 @Composable
 fun KnowledgeRichScreen(id: String, onBack: () -> Unit) {
     val colors = LocalAppColors.current
     val point = KnowledgeV2Repository.get(id)
     val rich = KnowledgeRichRepository.get(id)
-    Column(Modifier.fillMaxSize().background(PAGE_BG).statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(colors.background).statusBarsPadding()) {
         Row(
-            Modifier.fillMaxWidth().background(PAGE_BG).padding(start = 8.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+            Modifier.fillMaxWidth().background(colors.background).padding(start = 8.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
@@ -61,22 +60,23 @@ fun KnowledgeRichScreen(id: String, onBack: () -> Unit) {
                 )
             }
         }
-        HorizontalDivider(color = Color(0x1A0F172A))
+        HorizontalDivider(color = colors.line)
         if (point == null || rich == null) {
             Text("暂无精讲内容", modifier = Modifier.padding(24.dp), color = colors.text3)
         } else {
-            val html = remember(point.id, rich) { buildRichHtml(point, rich) }
-            RichHtmlView(html, Modifier.fillMaxWidth().weight(1f))
+            val dark = colors.background.luminance() < 0.5f
+            val html = remember(point.id, rich, dark) { buildRichHtml(point, rich, dark) }
+            RichHtmlView(html, colors.background.toArgb(), Modifier.fillMaxWidth().weight(1f))
         }
     }
 }
 
 @Composable
-private fun RichHtmlView(html: String, modifier: Modifier = Modifier) {
+private fun RichHtmlView(html: String, bgColor: Int, modifier: Modifier = Modifier) {
     AndroidView(
         factory = { context ->
             WebView(context).apply {
-                setBackgroundColor(AndroidColor.rgb(244, 247, 251))
+                setBackgroundColor(bgColor)
                 settings.apply {
                     javaScriptEnabled = true
                     domStorageEnabled = true
@@ -106,8 +106,8 @@ private fun RichHtmlView(html: String, modifier: Modifier = Modifier) {
     )
 }
 
-private fun buildRichHtml(point: KnowledgePoint, rich: RichPoint): String = buildString {
-    append("<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">")
+private fun buildRichHtml(point: KnowledgePoint, rich: RichPoint, dark: Boolean): String = buildString {
+    append("<!doctype html><html class=\"").append(if (dark) "dark" else "light").append("\" lang=\"zh-CN\"><head><meta charset=\"utf-8\">")
     append("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no\">")
     append("<link rel=\"stylesheet\" href=\"$KATEX_BASE/katex.min.css\">")
     append("<script src=\"$KATEX_BASE/katex.min.js\"></script>")
@@ -232,6 +232,19 @@ h1{margin:6px 0 7px;font-size:23px;line-height:1.32;letter-spacing:-.3px}
 .selfcheck summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--text2);line-height:1.7}
 .selfcheck .a{margin-top:7px;color:var(--green);font-size:11.5px;line-height:1.75}
 .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+.dark{--bg:#0b1220;--surface:#121c2f;--text:#e9eff8;--text2:#adbacd;--text3:#7b8aa0;--line:#22314a;--primary:#6ea8ff;--primary2:#8bb9ff;--green:#5fd39a;--green-bg:#122c23;--amber:#f0b46a;--amber-bg:#332514;--purple:#a78bfa;--purple-bg:#241b3a;--shadow:0 10px 30px rgba(0,0,0,.25)}
+.dark .badge{background:#17233a;border-color:#24324a}
+.dark .badge.grade{background:#172a4a;color:#8bb9ff;border-color:#243b5e}
+.dark .badge.level{background:#241b3a;color:#a78bfa;border-color:#382a5a}
+.dark .math-block,.dark .analysis{background:#0f1a2b;border-color:#1e2e45}
+.dark .ex-label{background:#172a4a;color:#8bb9ff}
+.dark .keyline{background:#172a4a;color:#8bb9ff}
+.dark .variant{border-color:#2a3b55}
+.dark .pitfalls{border-color:#4a3520}
+.dark .pitfalls h2{color:#f0b46a}
+.dark .pitfalls ul{color:#e8c08a}
+.dark .conn{background:#0f1a2b}
+.dark .hook{background:linear-gradient(135deg,#2563eb,#1e40af)}
 """.trimIndent()
 
 private val RICH_JS = """
