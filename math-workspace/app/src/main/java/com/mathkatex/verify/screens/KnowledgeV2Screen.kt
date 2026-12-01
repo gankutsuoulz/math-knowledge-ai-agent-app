@@ -1,6 +1,7 @@
 package com.mathkatex.verify.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -19,7 +20,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -41,9 +44,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -107,15 +112,31 @@ fun KnowledgeV2Screen() {
 private fun KnowledgeV2Content() {
     val colors = LocalAppColors.current
     var view by remember { mutableStateOf<KV2View>(KV2View.Home) }
-    var detailBack by remember { mutableStateOf<KV2View>(KV2View.Home) }
+    val backStack = remember { mutableStateListOf<KV2View>() }
     var query by remember { mutableStateOf("") }
     var grade by remember { mutableStateOf("全部") }
     var level by remember { mutableStateOf("全部") }
 
-    fun openDetail(id: String, from: KV2View) {
-        detailBack = from
-        view = KV2View.Detail(id)
+    // 每个列表单独保存滚动位置，返回上级时精确回到点击的那一条。
+    val homeListState = rememberLazyListState()
+    val pathStates = remember { mutableMapOf<String, LazyListState>() }
+    val chainStates = remember { mutableMapOf<String, LazyListState>() }
+    val detailStates = remember { mutableMapOf<String, ScrollState>() }
+    val stageExpanded = remember { mutableStateMapOf<String, Boolean>() }
+    val electiveExpanded = remember { mutableStateMapOf<String, Boolean>() }
+
+    fun navigate(next: KV2View) {
+        backStack.add(view)
+        view = next
     }
+
+    fun goBack(): Boolean {
+        if (backStack.isEmpty()) return false
+        view = backStack.removeAt(backStack.lastIndex)
+        return true
+    }
+
+    BackHandler(enabled = backStack.isNotEmpty()) { goBack() }
 
     when (val v = view) {
         is KV2View.Home -> KnowledgeHome(
@@ -126,29 +147,35 @@ private fun KnowledgeV2Content() {
             onGrade = { grade = it },
             level = level,
             onLevel = { level = it },
-            onDetail = { openDetail(it, KV2View.Home) },
-            onPath = { view = KV2View.Path(it) },
+            listState = homeListState,
+            onDetail = { navigate(KV2View.Detail(it)) },
+            onPath = { navigate(KV2View.Path(it)) },
         )
         is KV2View.Detail -> KnowledgeDetail(
             colors = colors,
             id = v.id,
-            onBack = { view = detailBack },
-            onChain = { view = KV2View.Chain(it) },
-            onPath = { track -> view = KV2View.Path(track) },
-            onDetail = { openDetail(it, KV2View.Detail(v.id)) },
+            scrollState = detailStates.getOrPut(v.id) { ScrollState(0) },
+            onBack = { goBack() },
+            onChain = { navigate(KV2View.Chain(it)) },
+            onPath = { track -> navigate(KV2View.Path(track)) },
+            onDetail = { navigate(KV2View.Detail(it)) },
         )
         is KV2View.Chain -> KnowledgeChain(
             colors = colors,
             id = v.id,
-            onBack = { view = KV2View.Detail(v.id) },
-            onDetail = { openDetail(it, KV2View.Chain(v.id)) },
+            listState = chainStates.getOrPut(v.id) { LazyListState() },
+            onBack = { goBack() },
+            onDetail = { navigate(KV2View.Detail(it)) },
         )
         is KV2View.Path -> KnowledgePath(
             colors = colors,
             track = v.track,
-            onBack = { view = KV2View.Home },
+            listState = pathStates.getOrPut(v.track) { LazyListState() },
+            stageExpanded = stageExpanded,
+            electiveExpanded = electiveExpanded,
+            onBack = { goBack() },
             onTrack = { view = KV2View.Path(it) },
-            onDetail = { openDetail(it, KV2View.Path(v.track)) },
+            onDetail = { navigate(KV2View.Detail(it)) },
         )
     }
 }
@@ -162,6 +189,7 @@ private fun KnowledgeHome(
     onGrade: (String) -> Unit,
     level: String,
     onLevel: (String) -> Unit,
+    listState: LazyListState,
     onDetail: (String) -> Unit,
     onPath: (String) -> Unit,
 ) {
@@ -182,6 +210,7 @@ private fun KnowledgeHome(
         modifier = Modifier.fillMaxSize().background(colors.background).statusBarsPadding(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
+        state = listState,
     ) {
         item {
             Column {
@@ -351,6 +380,7 @@ private fun KnowledgeRow(colors: AppColors, point: KnowledgePoint, onDetail: (St
 private fun KnowledgeDetail(
     colors: AppColors,
     id: String,
+    scrollState: ScrollState,
     onBack: () -> Unit,
     onChain: (String) -> Unit,
     onPath: (String) -> Unit,
@@ -361,7 +391,7 @@ private fun KnowledgeDetail(
         return
     }
     Column(
-        Modifier.fillMaxSize().background(colors.background).statusBarsPadding().verticalScroll(rememberScrollState())
+        Modifier.fillMaxSize().background(colors.background).statusBarsPadding().verticalScroll(scrollState)
             .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
@@ -485,7 +515,7 @@ private fun ChipSection(colors: AppColors, title: String, ids: List<String>, onD
 }
 
 @Composable
-private fun KnowledgeChain(colors: AppColors, id: String, onBack: () -> Unit, onDetail: (String) -> Unit) {
+private fun KnowledgeChain(colors: AppColors, id: String, listState: LazyListState, onBack: () -> Unit, onDetail: (String) -> Unit) {
     val root = KnowledgeV2Repository.get(id)
     val rows = remember(id) { chainRows(id) }
     val order = remember(id) { KnowledgeV2Repository.prerequisiteChain(id) }
@@ -495,6 +525,7 @@ private fun KnowledgeChain(colors: AppColors, id: String, onBack: () -> Unit, on
         Modifier.fillMaxSize().background(colors.background).statusBarsPadding(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
+        state = listState,
     ) {
         item {
             Row(verticalAlignment = Alignment.Top) {
@@ -596,6 +627,9 @@ private fun ChainRowView(colors: AppColors, row: ChainRow, onDetail: (String) ->
 private fun KnowledgePath(
     colors: AppColors,
     track: String,
+    listState: LazyListState,
+    stageExpanded: MutableMap<String, Boolean>,
+    electiveExpanded: MutableMap<String, Boolean>,
     onBack: () -> Unit,
     onTrack: (String) -> Unit,
     onDetail: (String) -> Unit,
@@ -606,6 +640,7 @@ private fun KnowledgePath(
         Modifier.fillMaxSize().background(colors.background).statusBarsPadding(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(9.dp),
+        state = listState,
     ) {
         item {
             Row(verticalAlignment = Alignment.Top) {
@@ -636,7 +671,17 @@ private fun KnowledgePath(
         }
         items(stages.size) { index ->
             val (stage, stageName) = stages[index]
-            StageSection(colors, track, stage, stageName, expanded = index == 0, onDetail)
+            StageSection(
+                colors = colors,
+                track = track,
+                stage = stage,
+                stageName = stageName,
+                open = stageExpanded[stage] ?: (index == 0),
+                electiveOpen = electiveExpanded[stage] ?: false,
+                onToggle = { stageExpanded[stage] = !(stageExpanded[stage] ?: (index == 0)) },
+                onToggleElective = { electiveExpanded[stage] = !(electiveExpanded[stage] ?: false) },
+                onDetail = onDetail,
+            )
         }
     }
 }
@@ -647,18 +692,19 @@ private fun StageSection(
     track: String,
     stage: String,
     stageName: String,
-    expanded: Boolean,
+    open: Boolean,
+    electiveOpen: Boolean,
+    onToggle: () -> Unit,
+    onToggleElective: () -> Unit,
     onDetail: (String) -> Unit,
 ) {
-    var open by remember(stage) { mutableStateOf(expanded) }
-    var showElective by remember(stage) { mutableStateOf(false) }
     val nodes = KnowledgeV2Repository.trackPoints(track).filter { it.stage == stage }.sortedBy { it.globalOrder }
     val required = nodes.filter { it.status == "必学" }
     val elective = nodes.filter { it.status != "必学" }
     Surface(color = colors.surface, shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, colors.line), shadowElevation = 1.dp) {
         Column {
             Row(
-                Modifier.fillMaxWidth().clickable { open = !open }.padding(13.dp),
+                Modifier.fillMaxWidth().clickable { onToggle() }.padding(13.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Surface(color = colors.primarySoft, shape = RoundedCornerShape(8.dp)) {
@@ -673,10 +719,10 @@ private fun StageSection(
                 Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
                     required.forEach { point -> PathNodeRow(colors, point, onDetail) }
                     if (elective.isNotEmpty()) {
-                        TextButton(onClick = { showElective = !showElective }) {
-                            Text(if (showElective) "收起选学 / 拓展（${elective.size}）" else "选学 / 拓展（${elective.size}）", fontSize = 11.sp)
+                        TextButton(onClick = onToggleElective) {
+                            Text(if (electiveOpen) "收起选学 / 拓展（${elective.size}）" else "选学 / 拓展（${elective.size}）", fontSize = 11.sp)
                         }
-                        if (showElective) elective.forEach { point -> PathNodeRow(colors, point, onDetail) }
+                        if (electiveOpen) elective.forEach { point -> PathNodeRow(colors, point, onDetail) }
                     }
                 }
             }
