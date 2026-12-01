@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mathkatex.verify.data.local.KnowledgePoint
+import com.mathkatex.verify.data.local.KnowledgeRichRepository
 import com.mathkatex.verify.data.local.KnowledgeV2Repository
 import com.mathkatex.verify.ui.theme.AppColors
 import com.mathkatex.verify.ui.theme.LocalAppColors
@@ -69,6 +70,7 @@ private sealed interface KV2View {
     data class Detail(val id: String) : KV2View
     data class Chain(val id: String) : KV2View
     data class Path(val track: String) : KV2View
+    data class Rich(val id: String) : KV2View
 }
 
 private val GRADES = listOf("全部", "五年级", "六年级", "初一", "初二", "初三", "高一", "高二", "高三", "全程")
@@ -87,7 +89,11 @@ fun KnowledgeV2Screen() {
     var ready by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        ready = withContext(Dispatchers.IO) { KnowledgeV2Repository.init(context) }
+        ready = withContext(Dispatchers.IO) {
+            val ok = KnowledgeV2Repository.init(context)
+            KnowledgeRichRepository.init(context)
+            ok
+        }
         failed = !ready
     }
     when {
@@ -157,6 +163,7 @@ private fun KnowledgeV2Content() {
             scrollState = detailStates.getOrPut(v.id) { ScrollState(0) },
             onBack = { goBack() },
             onChain = { navigate(KV2View.Chain(it)) },
+            onRich = { navigate(KV2View.Rich(v.id)) },
             onPath = { track -> navigate(KV2View.Path(track)) },
             onDetail = { navigate(KV2View.Detail(it)) },
         )
@@ -167,6 +174,7 @@ private fun KnowledgeV2Content() {
             onBack = { goBack() },
             onDetail = { navigate(KV2View.Detail(it)) },
         )
+        is KV2View.Rich -> KnowledgeRichScreen(id = v.id, onBack = { goBack() })
         is KV2View.Path -> KnowledgePath(
             colors = colors,
             track = v.track,
@@ -383,6 +391,7 @@ private fun KnowledgeDetail(
     scrollState: ScrollState,
     onBack: () -> Unit,
     onChain: (String) -> Unit,
+    onRich: () -> Unit,
     onPath: (String) -> Unit,
     onDetail: (String) -> Unit,
 ) {
@@ -437,11 +446,26 @@ private fun KnowledgeDetail(
             shape = RoundedCornerShape(14.dp),
         ) { Text("学它之前要会什么", fontSize = 13.sp, fontWeight = FontWeight.Bold) }
         Spacer(Modifier.height(8.dp))
-        OutlinedButton(
-            onClick = { onPath(point.track) },
-            modifier = Modifier.fillMaxWidth().height(44.dp),
-            shape = RoundedCornerShape(14.dp),
-        ) { Text("在渐进路径中查看", fontSize = 12.5.sp, color = colors.text2) }
+        if (KnowledgeRichRepository.get(point.id) != null) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onRich,
+                    modifier = Modifier.weight(1f).height(44.dp),
+                    shape = RoundedCornerShape(14.dp),
+                ) { Text("看精讲", fontSize = 12.5.sp, fontWeight = FontWeight.Bold) }
+                OutlinedButton(
+                    onClick = { onPath(point.track) },
+                    modifier = Modifier.weight(1f).height(44.dp),
+                    shape = RoundedCornerShape(14.dp),
+                ) { Text("看路径", fontSize = 12.5.sp, color = colors.text2) }
+            }
+        } else {
+            OutlinedButton(
+                onClick = { onPath(point.track) },
+                modifier = Modifier.fillMaxWidth().height(44.dp),
+                shape = RoundedCornerShape(14.dp),
+            ) { Text("在渐进路径中查看", fontSize = 12.5.sp, color = colors.text2) }
+        }
 
         ChipSection(colors, "直接前置", point.prereq, onDetail, "这是起点，没有前置知识点。")
         ChipSection(colors, "学完能学什么", point.next, onDetail, "暂无后继条目。")
