@@ -146,7 +146,7 @@
    "A1-08"
   ],
   "links": [],
-  "formula": "$\\frac{a}{b}\\pm\\frac{c}{b}=\\frac{a\\pm c}{b}$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}$",
+  "formula": "$\\frac{a}{b}\\pm\\frac{c}{b}=\\frac{a\\pm c}{b}\\ (b\\neq0)$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}\\ (b,d\\neq0)$",
   "note": "异分母先通分再加减，结果要约成最简分数。",
   "scenario": [
    "高频计算模型"
@@ -372,7 +372,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$\\frac{a}{b}\\times\\left(\\frac{c}{d}+\\frac{e}{f}\\right)=\\frac{ac}{bd}+\\frac{ae}{bf}$",
+  "formula": "$\\frac{a}{b}\\times\\left(\\frac{c}{d}+\\frac{e}{f}\\right)=\\frac{ac}{bd}+\\frac{ae}{bf}\\ (b,d,f\\neq0)$",
   "note": "整数运算律对分数同样成立；顺序与小数、整数混合运算一致。",
   "scenario": [
    "高频计算模型"
@@ -412,7 +412,7 @@
    "C1-02"
   ],
   "links": [],
-  "formula": "$p\\%=\\frac{p}{100}$；$\\frac{a}{b}=\\frac{100a}{b}\\%$",
+  "formula": "$p\\%=\\frac{p}{100}$；$\\frac{a}{b}=\\frac{100a}{b}\\%\\ (b\\neq0)$",
   "note": "百分数只表示倍比关系，不带单位；互化时先算成小数再乘 $100\\%$。",
   "scenario": [
    "高频计算模型"
@@ -452,7 +452,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$\\text{增长率}=\\frac{\\text{现量}-\\text{原量}}{\\text{原量}}\\times100\\%$；$\\text{现价}=\\text{原价}\\times\\frac{\\text{折扣}}{10}$；$\\text{利息}=\\text{本金}\\times\\text{利率}\\times\\text{期数}$",
+  "formula": "$\\text{增长率}=\\frac{\\text{现量}-\\text{原量}}{\\text{原量}}\\times100\\%\\ (\\text{原量}\\neq0)$；$\\text{现价}=\\text{原价}\\times\\frac{\\text{折扣}}{10}$；$\\text{利息}=\\text{本金}\\times\\text{利率}\\times\\text{期数}$",
   "note": "8 折即乘 0.8，不是乘 8；区分「增长到」与「增长了」。连续 $n$ 期同增长率用 $\\text{现量}=\\text{原量}(1+r)^n$。",
   "scenario": [
    "高频计算模型"
@@ -531,7 +531,7 @@
    "B3-08"
   ],
   "links": [],
-  "formula": "$a:b=c:d\\iff ad=bc$；$\\frac{a}{b}=\\frac{c}{x}\\Rightarrow x=\\frac{bc}{a}$；$\\text{比例尺}=\\frac{\\text{图上距离}}{\\text{实际距离}}$",
+  "formula": "$a:b=c:d\\iff ad=bc\\ (b,d\\neq0)$；$\\frac{a}{b}=\\frac{c}{x}\\Rightarrow x=\\frac{bc}{a}\\ (a,b,x\\neq0)$；$\\text{比例尺}=\\frac{\\text{图上距离}}{\\text{实际距离}}$",
   "note": "内项积等于外项积；按比例分配时各部分 $=\\frac{a_i}{\\sum a_i}\\times S$。",
   "scenario": [
    "高频计算模型"
@@ -572,7 +572,7 @@
    "A6-01",
    "A6-03"
   ],
-  "formula": "$\\frac{y}{x}=k\\iff y=kx$；$xy=k\\iff y=\\frac{k}{x}\\ (k\\neq0)$",
+  "formula": "$\\frac{y}{x}=k\\iff y=kx\\ (x\\neq0)$；$xy=k\\iff y=\\frac{k}{x}\\ (k\\neq0,x\\neq0)$",
   "note": "比值一定为正比例，乘积一定为反比例；是初中一次函数、反比例函数的直观原型。",
   "scenario": [
    "高频计算模型"
@@ -808,7 +808,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$a\\times10^n\\ (1\\le|a|<10,\\ n\\in\\mathbb{Z})$",
+  "formula": "$a\\times10^n\\ (1\\le|a|<10,\\ a\\neq0,\\ n\\in\\mathbb{Z})$",
   "note": "大数用正指数、小数用负指数；有效数字与精确度配套。",
   "scenario": [
    "高频计算模型"
@@ -1060,7 +1060,7 @@
    "B5-01"
   ],
   "formula": "$P(x,y)$；象限符号：Ⅰ$(+,+)$ Ⅱ$(-,+)$ Ⅲ$(-,-)$ Ⅳ$(+,-)$",
-  "note": "$(x,y)\\xrightarrow{\\text{右移 }a}(x+a,y)$；$(x,y)\\xrightarrow{\\text{上移 }b}(x,y+b)$。是数对→直线方程→解析几何的桥梁。",
+  "note": "(x,y)\\xrightarrow{\\text{右移 }a}(x+a,y)；(x,y)\\xrightarrow{\\text{上移 }b}(x,y+b)。坐标轴上的点不属于任何象限；是数对→直线方程→解析几何的桥梁。",
   "scenario": [
    "高频计算模型"
   ],
@@ -1427,7 +1427,7 @@
    "A4-13"
   ],
   "links": [],
-  "formula": "$\\frac{A}{B}\\ (B\\neq0)$；$\\frac{A}{B}=\\frac{AC}{BC}\\ (C\\neq0)$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}$",
+  "formula": "$\\frac{A}{B}\\ (B\\neq0)$；$\\frac{A}{B}=\\frac{AC}{BC}\\ (C\\neq0)$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}\\ (b,d\\neq0)$",
   "note": "分式有意义 $\\iff B\\neq0$；分式值为 0 需 $A=0$ 且 $B\\neq0$；异分母先通分。",
   "scenario": [
    "高频计算模型"
@@ -1466,8 +1466,8 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc$（去分母后必须验根）",
-  "note": "去分母可能引入增根，必须代回最简公分母检验不等于 0。",
+  "formula": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc\\ (b,d\\neq0)$（去分母后必须验根）",
+  "note": "去分母可能引入增根，必须代回最简公分母检验不等于 0；$ad=bc$ 的等价变形要求 $b,d\\neq0$。",
   "scenario": [
    "高频计算模型"
   ],
@@ -1801,7 +1801,7 @@
    "B5-10",
    "D5-01"
   ],
-  "formula": "$x_1+x_2=-\\frac{b}{a}$；$x_1x_2=\\frac{c}{a}$",
+  "formula": "$x_1+x_2=-\\frac{b}{a}$；$x_1x_2=\\frac{c}{a}\\ (a\\neq0)$",
   "note": "初中范围内使用前提是 $\\Delta\\ge0$ 且 $a\\neq0$；扩展到复数后无需 $\\Delta\\ge0$，只要 $a\\neq0$ 即成立。常用于对称式求值、构造方程、解析几何联立后的设而不求。",
   "scenario": [
    "高频计算模型"
@@ -2050,7 +2050,7 @@
   "next": [],
   "links": [],
   "formula": "$(a^2+b^2)(c^2+d^2)\\ge(ac+bd)^2$；$\\frac{a+b+c}{3}\\ge\\sqrt[3]{abc}\\ (a,b,c>0)$",
-  "note": ".2019 版删去『不等式选讲』，二者属竞赛拓展而非课标必学；等号条件分别为 $\\frac ac=\\frac bd$ 与 $a=b=c$。",
+  "note": "2019 版删去『不等式选讲』，二者属竞赛拓展而非课标必学；等号条件分别为 $\\frac ac=\\frac bd$ 与 $a=b=c$。",
   "scenario": [
    "高频计算模型"
   ],
@@ -2312,7 +2312,7 @@
    "A7-06",
    "A7-09"
   ],
-  "formula": "$x_1<x_2\\Rightarrow f(x_1)<f(x_2)$（增函数）；$f(x)\\le M$ 且能取到 $M$",
+  "formula": "在区间 $I$ 上，任意 $x_1<x_2$ 有 $f(x_1)<f(x_2)$（增函数）；$f(x)\\le M$ 且能取到 $M$",
   "note": "定义法证明：取值→作差→变形→定号→下结论；单调区间不能在多个区间之间用并集符号随意连接。",
   "scenario": [
    "函数与导数综合"
@@ -2433,7 +2433,7 @@
   "links": [
    "B5-01"
   ],
-  "formula": "$y=kx+b\\ (k\\neq0)$；$k=\\frac{y_2-y_1}{x_2-x_1}$",
+  "formula": "$y=kx+b\\ (k\\neq0)$；$k=\\frac{y_2-y_1}{x_2-x_1}\\ (x_1\\neq x_2)$",
   "note": "初中只要求 $y=kx+b$ 与待定系数法；$k$ 决定倾斜方向与陡缓，$b$ 决定与 $y$ 轴交点。两点确定一条直线。",
   "scenario": [
    "函数与导数综合"
@@ -2472,7 +2472,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$y=\\frac{k}{x}\\ (k\\neq0)\\iff xy=k$；$|k|=$ 过双曲线上点向两轴作垂线所围矩形面积",
+  "formula": "$y=\\frac{k}{x}\\ (k\\neq0,x\\neq0)\\iff xy=k$；$|k|=S_{\\text{矩形}}$（过双曲线上一点向两轴作垂线所围矩形面积）",
   "note": "图像是双曲线；$k>0$ 在一、三象限，$k<0$ 在二、四象限；$|k|$ 等于图像上一点向两轴作垂线所围矩形的面积。",
   "scenario": [
    "函数与导数综合"
@@ -2515,7 +2515,7 @@
    "A6-04"
   ],
   "links": [],
-  "formula": "$y=ax^2+bx+c=a(x-h)^2+k=a(x-x_1)(x-x_2)$；$h=-\\frac{b}{2a}$，$k=\\frac{4ac-b^2}{4a}$",
+  "formula": "$y=ax^2+bx+c=a(x-h)^2+k=a(x-x_1)(x-x_2)\\ (a\\neq0)$；$h=-\\frac{b}{2a}$，$k=\\frac{4ac-b^2}{4a}$",
   "note": "一般式/顶点式/两根式互化；两根式要求 $\\Delta\\ge0$，其中 $x_1,x_2$ 是 $ax^2+bx+c=0$ 的根。",
   "scenario": [
    "函数与导数综合"
@@ -2559,7 +2559,7 @@
    "D3-01",
    "A6-19"
   ],
-  "formula": "$x=-\\frac{b}{2a}$；$y_{\\text{最值}}=\\frac{4ac-b^2}{4a}$",
+  "formula": "$x=-\\frac{b}{2a}$；$y_{\\text{最值}}=\\frac{4ac-b^2}{4a}\\ (a\\neq0)$",
   "note": "$a>0$ 开口向上有最小值，$a<0$ 有最大值；$\\Delta>0/=0/<0$ 对应与 $x$ 轴两交点/相切/无交点。含参最值需按对称轴与区间关系分类讨论。",
   "scenario": [
    "函数与导数综合"
@@ -2641,7 +2641,7 @@
    "A7-03"
   ],
   "links": [],
-  "formula": "$a^{\\frac{m}{n}}=\\sqrt[n]{a^m}\\ (a>0)$；$a^ma^n=a^{m+n}$；$(a^m)^n=a^{mn}$",
+  "formula": "$a^{\\frac{m}{n}}=\\sqrt[n]{a^m}\\ (a>0,\\ n\\in\\mathbb{N}^*,\\ m\\in\\mathbb{Z})$；$a^ma^n=a^{m+n}$；$(a^m)^n=a^{mn}$",
   "note": "$a^{\\frac{m}{n}}=\\sqrt[n]{a^m}$ 要求 $a>0$，否则 $(-8)^{\\frac13}$ 会与 $\\sqrt[3]{-8}$ 冲突；根式与分数指数幂可互化。",
   "scenario": [
    "函数与导数综合"
@@ -2727,7 +2727,7 @@
   ],
   "links": [],
   "formula": "$\\log_a x=y\\iff a^y=x\\ (a>0,a\\neq1,x>0)$；$\\log_a(MN)=\\log_a M+\\log_a N$；$\\log_a\\frac MN=\\log_a M-\\log_a N$；$\\log_a M^n=n\\log_a M$",
-  "note": "真数必须大于 0；换底公式 $\\log_a b=\\frac{\\log_c b}{\\log_c a}$；$\\lg x=\\log_{10}x$，$\\ln x=\\log_e x$。",
+  "note": "底数 $a>0$ 且 $a\\neq1$，真数 $M,N>0$；换底公式 $\\log_a b=\\frac{\\log_c b}{\\log_c a}$（$c>0,c\\neq1,b>0$）；$\\lg x=\\log_{10}x$，$\\ln x=\\log_e x$。",
   "scenario": [
    "函数与导数综合"
   ],
@@ -2764,7 +2764,7 @@
   "next": [],
   "links": [],
   "formula": "$a^{\\log_a N}=N$；$\\log_a a^b=b$；$\\log_a b\\cdot\\log_b a=1$",
-  "note": "$a^{\\log_a N}=N$，$\\log_a a^x=x$，$\\log_a 1=0$，$\\log_a a=1$；常用于化简与解指数方程。",
+  "note": "底数 $a,b$ 均大于 0 且不等于 1，真数 $N>0$；$a^{\\log_a N}=N$，$\\log_a a^x=x$，$\\log_a 1=0$，$\\log_a a=1$；常用于化简与解指数方程。",
   "scenario": [
    "函数与导数综合"
   ],
@@ -2801,7 +2801,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$y=\\log_a x\\iff x=a^y$",
+  "formula": "$y=\\log_a x\\iff x=a^y\\ (a>0,a\\neq1,x>0)$",
   "note": "与 $y=a^x$ 互为反函数，图像关于 $y=x$ 对称；恒过 $(1,0)$；定义域 $(0,+\\infty)$。",
   "scenario": [
    "函数与导数综合"
@@ -3013,7 +3013,7 @@
   "next": [],
   "links": [],
   "formula": "$y=\\sin x,\\ y=\\cos x,\\ y=\\tan x$；$T_{\\sin}=T_{\\cos}=2\\pi$，$T_{\\tan}=\\pi$",
-  "note": "含周期 $T=\\frac{2\\pi}{|\\omega|}$、奇偶性、单调区间、对称轴 $x=\\frac{\\pi}{2}+k\\pi$、对称中心 $(k\\pi,0)$、最值。五点法作图。",
+  "note": "含周期 $T=\\frac{2\\pi}{|\\omega|}$、奇偶性、单调区间、对称轴 $x=\\frac{\\pi}{2}+k\\pi$、对称中心 $(k\\pi,0)$、最值；$y=\\tan x$ 的定义域为 $x\\neq\\frac\\pi2+k\\pi$。五点法作图。",
   "scenario": [
    "函数与导数综合"
   ],
@@ -3055,7 +3055,7 @@
   ],
   "links": [],
   "formula": "$\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta$；$\\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta$；$\\tan(\\alpha\\pm\\beta)=\\frac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}$；$\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha$；$\\cos2\\alpha=\\cos^2\\alpha-\\sin^2\\alpha=2\\cos^2\\alpha-1=1-2\\sin^2\\alpha$；$\\sin^2\\alpha=\\frac{1-\\cos2\\alpha}{2}$",
-  "note": "注意余弦和差公式符号与正弦相反；降幂与倍角互为逆用。半角、和差化积、积化和差在新教材降为选学/习题。",
+  "note": "注意余弦和差公式符号与正弦相反；$\\tan$ 的和差公式要求 $1\\mp\\tan\\alpha\\tan\\beta\\neq0$ 且各 $\\tan$ 有意义；降幂与倍角互为逆用。半角、和差化积、积化和差在新教材降为选学/习题。",
   "scenario": [
    "函数与导数综合"
   ],
@@ -3098,7 +3098,7 @@
   ],
   "links": [],
   "formula": "$a\\sin\\theta+b\\cos\\theta=\\sqrt{a^2+b^2}\\sin(\\theta+\\varphi)$；$y=A\\sin(\\omega x+\\varphi)$",
-  "note": "$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi)$，$\\tan\\varphi=\\frac ba$，$\\varphi$ 的象限由 $a,b$ 符号定；$A$ 为振幅、$T=\\frac{2\\pi}{|\\omega|}$、$\\varphi$ 为初相。",
+  "note": "$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi)$；当 $a\\neq0$ 时 $\\tan\\varphi=\\frac ba$，$a=0$ 时取 $\\varphi=\\frac\\pi2$；$\\varphi$ 的象限由 $a,b$ 符号定；$A$ 为振幅、$T=\\frac{2\\pi}{|\\omega|}$、$\\varphi$ 为初相。",
   "scenario": [
    "函数与导数综合"
   ],
@@ -3431,7 +3431,7 @@
    "A7-08"
   ],
   "links": [],
-  "formula": "$(x^n)'=nx^{n-1}$；$(\\sin x)'=\\cos x$；$(\\cos x)'=-\\sin x$；$(e^x)'=e^x$；$(a^x)'=a^x\\ln a$；$(\\ln x)'=\\frac1x$；$(\\log_a x)'=\\frac{1}{x\\ln a}$",
+  "formula": "$(x^n)'=nx^{n-1}$；$(\\sin x)'=\\cos x$；$(\\cos x)'=-\\sin x$；$(e^x)'=e^x$；$(a^x)'=a^x\\ln a\\ (a>0,a\\neq1)$；$(\\ln x)'=\\frac1x\\ (x>0)$；$(\\log_a x)'=\\frac{1}{x\\ln a}\\ (a>0,a\\neq1,x>0)$",
   "note": "基本公式必须记牢：$(x^n)'=nx^{n-1}$、$(\\sin x)'=\\cos x$、$(\\cos x)'=-\\sin x$、$(e^x)'=e^x$、$(a^x)'=a^x\\ln a$、$(\\ln x)'=\\frac1x$、$(\\log_a x)'=\\frac{1}{x\\ln a}$。",
   "scenario": [
    "函数与导数综合"
@@ -3517,7 +3517,7 @@
    "A7-13"
   ],
   "links": [],
-  "formula": "$f'(x)>0\\Rightarrow$ 递增；$f'(x)<0\\Rightarrow$ 递减；$f'(x_0)=0$ 且两侧异号 $\\Rightarrow$ 极值点",
+  "formula": "在区间 $I$ 上，$f'(x)>0\\Rightarrow$ 递增；$f'(x)<0\\Rightarrow$ 递减；$f'(x_0)=0$ 且两侧异号 $\\Rightarrow$ 极值点",
   "note": "$f'(x_0)=0$ 只是必要不充分条件；闭区间最值需比较极值与端点值。",
   "scenario": [
    "函数与导数综合"
@@ -3565,7 +3565,7 @@
    "D6-05",
    "D3-01"
   ],
-  "formula": "$f(x)\\ge0\\ \\forall x\\iff f(x)_{\\min}\\ge0$；$f(x)\\ge0\\ \\exists x\\iff f(x)_{\\max}\\ge0$",
+  "formula": "$f(x)\\ge0\\ \\forall x\\in I\\iff f(x)_{\\min}\\ge0$（最小值存在时）；$f(x)\\ge0\\ \\exists x\\in I\\iff f(x)_{\\max}\\ge0$",
   "note": "恒成立转最值、存在性转最值；常用构造函数、分离参数、分类讨论。注意端点值与「任意 / 存在」的量词区分。",
   "scenario": [
    "函数与导数综合"
@@ -3772,7 +3772,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$(a+b\\mathrm{i})(c+d\\mathrm{i})=(ac-bd)+(ad+bc)\\mathrm{i}$；$\\frac{a+b\\mathrm{i}}{c+d\\mathrm{i}}=\\frac{(a+b\\mathrm{i})(c-d\\mathrm{i})}{c^2+d^2}$",
+  "formula": "$(a+b\\mathrm{i})(c+d\\mathrm{i})=(ac-bd)+(ad+bc)\\mathrm{i}$；$\\frac{a+b\\mathrm{i}}{c+d\\mathrm{i}}=\\frac{(a+b\\mathrm{i})(c-d\\mathrm{i})}{c^2+d^2}\\ (c,d\\text{ 不同时为 }0)$",
   "note": "除法分子分母同乘分母的共轭；$\\mathrm{i}$ 的周期性：$\\mathrm{i}^{4n}=1$，$\\mathrm{i}^{4n+1}=\\mathrm{i}$，$\\mathrm{i}^{4n+2}=-1$，$\\mathrm{i}^{4n+3}=-\\mathrm{i}$。注意复数不能比较大小。",
   "scenario": [
    "高频计算模型"
@@ -3853,7 +3853,7 @@
   "links": [
    "B6-01"
   ],
-  "formula": "$z=a+b\\mathrm{i}$ 对应复平面上的点 $Z(a,b)$ 与向量 $\\overrightarrow{OZ}$；$|z_1-z_2|=$ 对应两点间的距离",
+  "formula": "$z=a+b\\mathrm{i}$ 对应复平面上的点 $Z(a,b)$ 与向量 $\\overrightarrow{OZ}$；$|z_1-z_2|=\\sqrt{(a_1-a_2)^2+(b_1-b_2)^2}$",
   "note": "复平面、实轴与虚轴；复数加减对应向量加减，与 B6-01 相通。复数三角表示（辐角、$r(\\cos\\theta+\\mathrm{i}\\sin\\theta)$）2019 版列为选学。",
   "scenario": [
    "高频计算模型"
@@ -4495,7 +4495,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "内角和 $=(n-2)\\times180^\\circ$；外角和 $=360^\\circ$",
+  "formula": "内角和 $=(n-2)\\times180^\\circ\\ (n\\ge3)$；外角和 $=360^\\circ$",
   "note": "正 $n$ 边形每个内角 $=\\frac{(n-2)180^\\circ}{n}$；外角和恒为 $360^\\circ$ 与 $n$ 无关。",
   "scenario": [
    "几何证明模型"
@@ -4952,7 +4952,7 @@
    "B3-09"
   ],
   "formula": "$\\angle APB=\\frac12\\angle AOB$；圆内接四边形对角互补",
-  "note": "同弧或等弧所对的圆周角相等；直径所对的圆周角是直角（$90^\\circ$ 的圆周角所对的弦是直径）。",
+  "note": "同弧或等弧所对的圆周角相等；$\\angle APB$ 与 $\\angle AOB$ 所对为同一条弧且 $P$ 在圆上，才有 $\\angle APB=\\frac12\\angle AOB$；直径所对的圆周角是直角（$90^\\circ$ 的圆周角所对的弦是直径）。",
   "scenario": [
    "几何证明模型"
   ],
@@ -5701,7 +5701,7 @@
   "next": [],
   "links": [],
   "formula": "平行 $k_1=k_2$ 且 $b_1\\neq b_2$；垂直 $k_1k_2=-1$；$\\tan\\theta=\\left|\\frac{k_2-k_1}{1+k_1k_2}\\right|$；$d=\\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}$；两平行线距 $d=\\frac{|C_1-C_2|}{\\sqrt{A^2+B^2}}$",
-  "note": "垂直的斜率条件要求两直线斜率都存在；否则用 $A_1A_2+B_1B_2=0$。",
+  "note": "垂直的斜率条件要求两直线斜率都存在；否则用 $A_1A_2+B_1B_2=0$。夹角公式要求 $1+k_1k_2\\neq0$（两直线垂直时取 $90^\\circ$）。",
   "scenario": [
    "解析几何综合"
   ],
@@ -6028,8 +6028,8 @@
   "links": [
    "D5-01"
   ],
-  "formula": "$|AB|=\\sqrt{1+k^2}\\,|x_1-x_2|=\\sqrt{1+k^2}\\cdot\\frac{\\sqrt\\Delta}{|a|}$；点差法求中点弦斜率",
-  "note": "设而不求：联立后用韦达定理，不求出具体根。注意符号冲突——联立后二次方程的二次项系数与椭圆的 $a$ 不是同一个量，弦长公式里 $|a|$ 指前者。",
+  "formula": "$|AB|=\\sqrt{1+k^2}\\,|x_1-x_2|=\\sqrt{1+k^2}\\cdot\\frac{\\sqrt\\Delta}{|a|}\\ (\\Delta\\ge0,a\\neq0)$；点差法求中点弦斜率",
+  "note": "设而不求：联立后用韦达定理，不求出具体根；斜率不存在时另设 $x=x_0$。注意符号冲突——联立后二次方程的二次项系数与椭圆的 $a$ 不是同一个量，弦长公式里 $|a|$ 指前者。",
   "scenario": [
    "解析几何综合"
   ],
@@ -6147,7 +6147,7 @@
    "B6-02"
   ],
   "links": [],
-  "formula": "$\\vec a+\\vec b$；$\\lambda\\vec a$；共线 $\\vec a=\\lambda\\vec b$",
+  "formula": "$\\vec a+\\vec b$；$\\lambda\\vec a$；共线 $\\vec a=\\lambda\\vec b\\ (\\vec b\\neq\\vec0)$",
   "note": "向量既有大小又有方向；三角形法则与平行四边形法则；零向量与任意向量共线。",
   "scenario": [
    "解析几何综合",
@@ -6232,7 +6232,7 @@
   ],
   "links": [],
   "formula": "$\\vec a\\cdot\\vec b=x_1x_2+y_1y_2=|\\vec a||\\vec b|\\cos\\theta$；$\\vec a\\perp\\vec b\\iff\\vec a\\cdot\\vec b=0$；$\\vec a\\parallel\\vec b\\iff x_1y_2-x_2y_1=0$",
-  "note": "$\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$；数量积的几何意义是『投影 × 模长』（投影向量为 2019 版新增）。",
+  "note": "$\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$（要求 $\\vec a,\\vec b$ 均非零）；数量积的几何意义是『投影 × 模长』（投影向量为 2019 版新增）。",
   "scenario": [
    "解析几何综合",
    "几何证明模型"
@@ -6397,7 +6397,7 @@
   "next": [],
   "links": [],
   "formula": "线面平行 $\\vec d\\cdot\\vec n=0$；线面垂直 $\\vec d\\parallel\\vec n$；线面角 $\\sin\\theta=\\frac{|\\vec d\\cdot\\vec n|}{|\\vec d||\\vec n|}$；二面角 $\\cos\\theta=\\frac{|\\vec n_1\\cdot\\vec n_2|}{|\\vec n_1||\\vec n_2|}$",
-  "note": "二面角要先判断是锐角还是钝角，仅取绝对值会丢符号；异面直线角取 $\\cos\\theta=\\frac{|\\vec a\\cdot\\vec b|}{|\\vec a||\\vec b|}$。",
+  "note": "二面角要先判断是锐角还是钝角，仅取绝对值会丢符号；异面直线角取 $\\cos\\theta=\\frac{|\\vec a\\cdot\\vec b|}{|\\vec a||\\vec b|}$。法向量与方向向量都必须非零。",
   "scenario": [
    "解析几何综合",
    "几何证明模型"
@@ -6472,7 +6472,7 @@
    "C1-03"
   ],
   "links": [],
-  "formula": "$\\text{百分比}=\\frac{\\text{部分}}{\\text{总量}}\\times100\\%$",
+  "formula": "$\\text{百分比}=\\frac{\\text{部分}}{\\text{总量}}\\times100\\%\\ (\\text{总量}>0)$",
   "note": "条形图比数量、折线图看变化趋势、扇形图看占比；扇形图不适合比较具体数量。",
   "scenario": [
    "概率统计综合"
@@ -6509,7 +6509,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$\\text{圆心角}=\\frac{\\text{该部分}}{\\text{总量}}\\times360^\\circ$",
+  "formula": "$\\text{圆心角}=\\frac{\\text{该部分}}{\\text{总量}}\\times360^\\circ\\ (\\text{总量}>0)$",
   "note": "各部分百分比之和为 $100\\%$，圆心角之和为 $360^\\circ$。",
   "scenario": [
    "概率统计综合"
@@ -6593,7 +6593,7 @@
    "C1-06"
   ],
   "links": [],
-  "formula": "$\\text{频率}=\\frac{\\text{频数}}{\\text{数据总数}}$；$0\\le\\text{频率}\\le1$，$\\sum\\text{频率}=1$",
+  "formula": "$\\text{频率}=\\frac{\\text{频数}}{\\text{数据总数}}\\ (\\text{数据总数}>0)$；$0\\le\\text{频率}\\le1$，$\\sum\\text{频率}=1$",
   "note": "组距 × 组数决定分组；直方图纵轴是『频率/组距』时，面积才等于频率。",
   "scenario": [
    "概率统计综合"
@@ -6671,7 +6671,7 @@
    "C1-09"
   ],
   "links": [],
-  "formula": "$\\bar x=\\frac1n\\sum_{i=1}^n x_i$；$\\bar x=\\frac{\\sum x_if_i}{\\sum f_i}$",
+  "formula": "$\\bar x=\\frac1n\\sum_{i=1}^n x_i$；$\\bar x=\\frac{\\sum x_if_i}{\\sum f_i}\\ (\\sum f_i\\neq0)$",
   "note": "加权平均数中 $f_i$ 是权；权可以是频数，也可以是比例。",
   "scenario": [
    "概率统计综合"
@@ -6746,7 +6746,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "第 $p$ 百分位数：至少有 $p\\%$ 的数据不超过它",
+  "formula": "第 $p$ 百分位数（$0<p<100$）：至少有 $p\\%$ 的数据不超过它，且至少有 $(100-p)\\%$ 的数据不小于它",
   "note": "计算步骤：排序 → 算 $i=n\\times p\\%$ → 若 $i$ 不是整数取第 $[i]+1$ 项，若是整数取第 $i$ 与 $i+1$ 项的平均。$p=50$ 即中位数。",
   "scenario": [
    "概率统计综合"
@@ -6823,7 +6823,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$\\bar x=\\frac{n_1\\bar x_1+n_2\\bar x_2}{n_1+n_2}$",
+  "formula": "$\\bar x=\\frac{n_1\\bar x_1+n_2\\bar x_2}{n_1+n_2}\\ (n_1+n_2>0)$",
   "note": "2019 版新增要求；分层抽样时总样本方差需同时考虑组内方差与组间差异，不能简单平均。",
   "scenario": [
    "概率统计综合"
@@ -7022,7 +7022,7 @@
    "C3-01"
   ],
   "links": [],
-  "formula": "$P(A)=\\frac{n(A)}{n(\\Omega)}$（各基本事件等可能）",
+  "formula": "$P(A)=\\frac{n(A)}{n(\\Omega)}\\ (n(\\Omega)>0)$（各基本事件等可能）",
   "note": "列举法、列表法、树状图；两步及以上试验必须用列表或树状图，避免漏项。等可能性是使用 $P(A)=\\frac{n(A)}{n(\\Omega)}$ 的前提，不可滥用。",
   "scenario": [
    "概率统计综合"
@@ -7145,7 +7145,7 @@
    "C3-08"
   ],
   "links": [],
-  "formula": "$A_n^m=\\frac{n!}{(n-m)!}$；$C_n^m=\\frac{n!}{m!(n-m)!}$；$C_n^m=C_n^{n-m}$；$C_n^m+C_n^{m-1}=C_{n+1}^m$",
+  "formula": "$A_n^m=\\frac{n!}{(n-m)!}\\ (n\\ge m\\ge0)$；$C_n^m=\\frac{n!}{m!(n-m)!}\\ (0\\le m\\le n)$；$C_n^m=C_n^{n-m}$；$C_n^m+C_n^{m-1}=C_{n+1}^m$",
   "note": "排列讲顺序、组合不讲顺序；组合恒等式用于化简与证明。",
   "scenario": [
    "概率统计综合"
@@ -7222,7 +7222,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$(a+b)^n=\\sum_{k=0}^n C_n^ka^{n-k}b^k$；$T_{k+1}=C_n^ka^{n-k}b^k$；$\\sum C_n^k=2^n$",
+  "formula": "$(a+b)^n=\\sum_{k=0}^n C_n^ka^{n-k}b^k\\ (n\\in\\mathbb{N}^*)$；$T_{k+1}=C_n^ka^{n-k}b^k$；$\\sum C_n^k=2^n$",
   "note": "系数与二项式系数要区分（含 $a,b$ 自带系数时不同）；奇数项系数和与偶数项系数和相等（均为 $2^{n-1}$）。",
   "scenario": [
    "概率统计综合"
@@ -7264,7 +7264,7 @@
    "C3-06"
   ],
   "links": [],
-  "formula": "$P(B\\mid A)=\\frac{P(AB)}{P(A)}\\ (P(A)>0)$；$P(B)=\\sum_i P(A_i)P(B\\mid A_i)$；$P(A_i\\mid B)=\\frac{P(A_i)P(B\\mid A_i)}{P(B)}$",
+  "formula": "$P(B\\mid A)=\\frac{P(AB)}{P(A)}\\ (P(A)>0)$；$P(B)=\\sum_i P(A_i)P(B\\mid A_i)$；$P(A_i\\mid B)=\\frac{P(A_i)P(B\\mid A_i)}{P(B)}\\ (P(B)>0)$",
   "note": "全概率公式是 2019 版新增必学，贝叶斯公式为选学。条件概率会缩小样本空间，$P(B\\mid A)\\neq P(B)$ 一般不成立。",
   "scenario": [
    "概率统计综合"
@@ -7387,7 +7387,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$X\\sim B(n,p)$：$P(X=k)=C_n^kp^k(1-p)^{n-k}$，$E=np$，$D=np(1-p)$；超几何：$P(X=k)=\\frac{C_M^kC_{N-M}^{n-k}}{C_N^n}$，$E=n\\frac MN$",
+  "formula": "$X\\sim B(n,p)$：$P(X=k)=C_n^kp^k(1-p)^{n-k}\\ (0\\le p\\le1,n\\in\\mathbb{N}^*)$，$E=np$，$D=np(1-p)$；超几何：$P(X=k)=\\frac{C_M^kC_{N-M}^{n-k}}{C_N^n}$，$E=n\\frac MN$",
   "note": "有放回用二项分布 $X\\sim B(n,p)$，无放回用超几何；超几何的 $k$ 范围是 $\\max(0,\\ n-(N-M))\\le k\\le\\min(M,n)$，下界容易漏。",
   "scenario": [
    "概率统计综合"
@@ -7426,7 +7426,7 @@
   ],
   "next": [],
   "links": [],
-  "formula": "$X\\sim N(\\mu,\\sigma^2)$，$f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$；$P(\\mu-\\sigma<X<\\mu+\\sigma)\\approx0.6827$，$2\\sigma$ 约 $0.9545$，$3\\sigma$ 约 $0.9973$",
+  "formula": "$X\\sim N(\\mu,\\sigma^2)\\ (\\sigma>0)$，$f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$；$P(\\mu-\\sigma<X<\\mu+\\sigma)\\approx0.6827$，$2\\sigma$ 约 $0.9545$，$3\\sigma$ 约 $0.9973$",
   "note": "正态曲线关于 $x=\\mu$ 对称、面积为 1；$\\sigma$ 越小曲线越『瘦高』。标准化 $Z=\\frac{X-\\mu}{\\sigma}$ 后查标准正态分布表。",
   "scenario": [
    "概率统计综合"
@@ -7509,7 +7509,7 @@
   ],
   "links": [],
   "formula": "$r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}$，$|r|\\le1$；$R^2=1-\\frac{\\sum(y_i-\\hat y_i)^2}{\\sum(y_i-\\bar y)^2}$",
-  "note": "$|r|$ 越接近 1 线性相关性越强；$R^2$ 表示回归模型能解释的变异比例，是 2019 版新增。",
+  "note": "$|r|$ 越接近 1 线性相关性越强；$R^2$ 表示回归模型能解释的变异比例，是 2019 版新增。计算要求分母不为 0，即样本 $x$、$y$ 不能全相等。",
   "scenario": [
    "概率统计综合"
   ],
@@ -7550,7 +7550,7 @@
   ],
   "links": [],
   "formula": "$\\hat y=\\hat bx+\\hat a$；$\\hat b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}$；$\\hat a=\\bar y-\\hat b\\bar x$",
-  "note": "回归直线必过样本中心点 $(\\bar x,\\bar y)$，可用于快速验算。",
+  "note": "回归直线必过样本中心点 $(\\bar x,\\bar y)$，可用于快速验算；最小二乘估计要求 $x_i$ 不全相等（分母不为 0）。",
   "scenario": [
    "概率统计综合"
   ],
@@ -7628,7 +7628,7 @@
   "next": [],
   "links": [],
   "formula": "$K^2=\\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}$，$n=a+b+c+d$",
-  "note": "$K^2$ 越大，『两变量独立』越不可信；需与临界值表比较后下结论，不能说『证明有关』。",
+  "note": "$K^2$ 越大，『两变量独立』越不可信；需与临界值表比较后下结论，不能说『证明有关』。计算要求各格频数均为正，否则公式无意义。",
   "scenario": [
    "概率统计综合"
   ],
@@ -7663,7 +7663,7 @@
   "prereq": [],
   "next": [],
   "links": [],
-  "formula": "$a-b=a+(-b)$；$a\\div b=a\\times\\frac1b$；$a^n=\\underbrace{a\\cdots a}_n$",
+  "formula": "$a-b=a+(-b)$；$a\\div b=a\\times\\frac1b\\ (b\\neq0)$；$a^n=\\underbrace{a\\cdots a}_n$",
   "note": "把未知化为已知、复杂化为简单、陌生化为熟悉。三条最基本路径：减法化加法、除法化乘法、乘方化乘法。",
   "scenario": [
    "方法专题"
@@ -7846,13 +7846,14 @@
   "prereq": [],
   "next": [],
   "links": [],
-  "formula": "$f(x)=0$ 的根 $\\iff$ 图像与 $x$ 轴交点 $\\iff$ 两函数图像交点",
-  "note": "把方程问题转成函数问题（看零点个数、最值），把不等式问题转成函数最值问题。",
+  "formula": "$f(x)=0$ 的根 $\\iff$ $y=f(x)$ 与 $x$ 轴交点的横坐标；$f(x)=g(x)$ 的根 $\\iff$ $y=f(x)$ 与 $y=g(x)$ 图像交点的横坐标",
+  "note": "把方程问题转成函数问题（看零点个数、最值），把不等式问题转成函数最值问题；常用 $F(x)=f(x)-g(x)$ 构造差函数。",
   "scenario": [
    "方法专题"
   ],
   "method": [],
   "applies_to": [
+   "A4",
    "A5",
    "A6",
    "A7",
@@ -7883,8 +7884,8 @@
   "prereq": [],
   "next": [],
   "links": [],
-  "formula": "设 $t=x+\\frac1x\\Rightarrow x^2+\\frac1{x^2}=t^2-2$；设 $t=\\sin x$",
-  "note": "把某个式子看作一个整体参与运算；换元必须同步换定义域（新元的取值范围）。",
+  "formula": "设 $t=x+\\frac1x\\ (x\\neq0)\\Rightarrow x^2+\\frac1{x^2}=t^2-2$；设 $t=\\sin x\\ (t\\in[-1,1])$，把三角式化为代数式",
+  "note": "把某个式子看作一个整体参与运算；换元必须同步换定义域/值域（新元的取值范围），并注意新元范围对根的个数的影响。",
   "scenario": [
    "方法专题"
   ],
@@ -8029,7 +8030,7 @@
   "prereq": [],
   "next": [],
   "links": [],
-  "formula": "$ax^2+bx+c=a\\left(x+\\frac b{2a}\\right)^2+\\frac{4ac-b^2}{4a}$；设 $y=kx+b$ 代入已知点求 $k,b$",
+  "formula": "$ax^2+bx+c=a\\left(x+\\frac b{2a}\\right)^2+\\frac{4ac-b^2}{4a}\\ (a\\neq0)$；设 $y=kx+b$ 代入已知点求 $k,b$",
   "note": "配方法用于求最值、化圆方程、推求根公式；待定系数法用于求解析式、分解因式、求数列通项。",
   "scenario": [
    "几何证明模型",

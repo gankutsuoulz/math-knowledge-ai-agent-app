@@ -1,0 +1,373 @@
+[
+ {
+  "id": "A1-04",
+  "field": "formula",
+  "old": "$\\frac{a}{b}\\pm\\frac{c}{b}=\\frac{a\\pm c}{b}$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}$",
+  "new": "$\\frac{a}{b}\\pm\\frac{c}{b}=\\frac{a\\pm c}{b}\\ (b\\neq0)$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}\\ (b,d\\neq0)$"
+ },
+ {
+  "id": "A1-10",
+  "field": "formula",
+  "old": "$\\frac{a}{b}\\times\\left(\\frac{c}{d}+\\frac{e}{f}\\right)=\\frac{ac}{bd}+\\frac{ae}{bf}$",
+  "new": "$\\frac{a}{b}\\times\\left(\\frac{c}{d}+\\frac{e}{f}\\right)=\\frac{ac}{bd}+\\frac{ae}{bf}\\ (b,d,f\\neq0)$"
+ },
+ {
+  "id": "A1-11",
+  "field": "formula",
+  "old": "$p\\%=\\frac{p}{100}$；$\\frac{a}{b}=\\frac{100a}{b}\\%$",
+  "new": "$p\\%=\\frac{p}{100}$；$\\frac{a}{b}=\\frac{100a}{b}\\%\\ (b\\neq0)$"
+ },
+ {
+  "id": "A1-12",
+  "field": "formula",
+  "old": "$\\text{增长率}=\\frac{\\text{现量}-\\text{原量}}{\\text{原量}}\\times100\\%$；$\\text{现价}=\\text{原价}\\times\\frac{\\text{折扣}}{10}$；$\\text{利息}=\\text{本金}\\times\\text{利率}\\times\\text{期数}$",
+  "new": "$\\text{增长率}=\\frac{\\text{现量}-\\text{原量}}{\\text{原量}}\\times100\\%\\ (\\text{原量}\\neq0)$；$\\text{现价}=\\text{原价}\\times\\frac{\\text{折扣}}{10}$；$\\text{利息}=\\text{本金}\\times\\text{利率}\\times\\text{期数}$"
+ },
+ {
+  "id": "A1-14",
+  "field": "formula",
+  "old": "$a:b=c:d\\iff ad=bc$；$\\frac{a}{b}=\\frac{c}{x}\\Rightarrow x=\\frac{bc}{a}$；$\\text{比例尺}=\\frac{\\text{图上距离}}{\\text{实际距离}}$",
+  "new": "$a:b=c:d\\iff ad=bc\\ (b,d\\neq0)$；$\\frac{a}{b}=\\frac{c}{x}\\Rightarrow x=\\frac{bc}{a}\\ (a,b,x\\neq0)$；$\\text{比例尺}=\\frac{\\text{图上距离}}{\\text{实际距离}}$"
+ },
+ {
+  "id": "A1-15",
+  "field": "formula",
+  "old": "$\\frac{y}{x}=k\\iff y=kx$；$xy=k\\iff y=\\frac{k}{x}\\ (k\\neq0)$",
+  "new": "$\\frac{y}{x}=k\\iff y=kx\\ (x\\neq0)$；$xy=k\\iff y=\\frac{k}{x}\\ (k\\neq0,x\\neq0)$"
+ },
+ {
+  "id": "A2-05",
+  "field": "formula",
+  "old": "$a\\times10^n\\ (1\\le|a|<10,\\ n\\in\\mathbb{Z})$",
+  "new": "$a\\times10^n\\ (1\\le|a|<10,\\ a\\neq0,\\ n\\in\\mathbb{Z})$"
+ },
+ {
+  "id": "A2-11",
+  "field": "note",
+  "old": "$(x,y)\\xrightarrow{\\text{右移 }a}(x+a,y)$；$(x,y)\\xrightarrow{\\text{上移 }b}(x,y+b)$。是数对→直线方程→解析几何的桥梁。",
+  "new": "(x,y)\\xrightarrow{\\text{右移 }a}(x+a,y)；(x,y)\\xrightarrow{\\text{上移 }b}(x,y+b)。坐标轴上的点不属于任何象限；是数对→直线方程→解析几何的桥梁。"
+ },
+ {
+  "id": "A3-09",
+  "field": "formula",
+  "old": "$\\frac{A}{B}\\ (B\\neq0)$；$\\frac{A}{B}=\\frac{AC}{BC}\\ (C\\neq0)$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}$",
+  "new": "$\\frac{A}{B}\\ (B\\neq0)$；$\\frac{A}{B}=\\frac{AC}{BC}\\ (C\\neq0)$；$\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}\\ (b,d\\neq0)$"
+ },
+ {
+  "id": "A4-13",
+  "field": "formula",
+  "old": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc$（去分母后必须验根）",
+  "new": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc\\ (b,d\\neq0)$（去分母后必须验根）"
+ },
+ {
+  "id": "A4-13",
+  "field": "note",
+  "old": "去分母可能引入增根，必须代回最简公分母检验不等于 0。",
+  "new": "去分母可能引入增根，必须代回最简公分母检验不等于 0；$ad=bc$ 的等价变形要求 $b,d\\neq0$。"
+ },
+ {
+  "id": "A4-06",
+  "field": "formula",
+  "old": "$x_1+x_2=-\\frac{b}{a}$；$x_1x_2=\\frac{c}{a}$",
+  "new": "$x_1+x_2=-\\frac{b}{a}$；$x_1x_2=\\frac{c}{a}\\ (a\\neq0)$"
+ },
+ {
+  "id": "A4-12",
+  "field": "note",
+  "old": ".2019 版删去『不等式选讲』，二者属竞赛拓展而非课标必学；等号条件分别为 $\\frac ac=\\frac bd$ 与 $a=b=c$。",
+  "new": "2019 版删去『不等式选讲』，二者属竞赛拓展而非课标必学；等号条件分别为 $\\frac ac=\\frac bd$ 与 $a=b=c$。"
+ },
+ {
+  "id": "A5-06",
+  "field": "formula",
+  "old": "$x_1<x_2\\Rightarrow f(x_1)<f(x_2)$（增函数）；$f(x)\\le M$ 且能取到 $M$",
+  "new": "在区间 $I$ 上，任意 $x_1<x_2$ 有 $f(x_1)<f(x_2)$（增函数）；$f(x)\\le M$ 且能取到 $M$"
+ },
+ {
+  "id": "A6-01",
+  "field": "formula",
+  "old": "$y=kx+b\\ (k\\neq0)$；$k=\\frac{y_2-y_1}{x_2-x_1}$",
+  "new": "$y=kx+b\\ (k\\neq0)$；$k=\\frac{y_2-y_1}{x_2-x_1}\\ (x_1\\neq x_2)$"
+ },
+ {
+  "id": "A6-02",
+  "field": "formula",
+  "old": "$y=\\frac{k}{x}\\ (k\\neq0)\\iff xy=k$；$|k|=$ 过双曲线上点向两轴作垂线所围矩形面积",
+  "new": "$y=\\frac{k}{x}\\ (k\\neq0,x\\neq0)\\iff xy=k$；$|k|=S_{\\text{矩形}}$（过双曲线上一点向两轴作垂线所围矩形面积）"
+ },
+ {
+  "id": "A6-03",
+  "field": "formula",
+  "old": "$y=ax^2+bx+c=a(x-h)^2+k=a(x-x_1)(x-x_2)$；$h=-\\frac{b}{2a}$，$k=\\frac{4ac-b^2}{4a}$",
+  "new": "$y=ax^2+bx+c=a(x-h)^2+k=a(x-x_1)(x-x_2)\\ (a\\neq0)$；$h=-\\frac{b}{2a}$，$k=\\frac{4ac-b^2}{4a}$"
+ },
+ {
+  "id": "A6-04",
+  "field": "formula",
+  "old": "$x=-\\frac{b}{2a}$；$y_{\\text{最值}}=\\frac{4ac-b^2}{4a}$",
+  "new": "$x=-\\frac{b}{2a}$；$y_{\\text{最值}}=\\frac{4ac-b^2}{4a}\\ (a\\neq0)$"
+ },
+ {
+  "id": "A6-06",
+  "field": "formula",
+  "old": "$a^{\\frac{m}{n}}=\\sqrt[n]{a^m}\\ (a>0)$；$a^ma^n=a^{m+n}$；$(a^m)^n=a^{mn}$",
+  "new": "$a^{\\frac{m}{n}}=\\sqrt[n]{a^m}\\ (a>0,\\ n\\in\\mathbb{N}^*,\\ m\\in\\mathbb{Z})$；$a^ma^n=a^{m+n}$；$(a^m)^n=a^{mn}$"
+ },
+ {
+  "id": "A6-08",
+  "field": "note",
+  "old": "真数必须大于 0；换底公式 $\\log_a b=\\frac{\\log_c b}{\\log_c a}$；$\\lg x=\\log_{10}x$，$\\ln x=\\log_e x$。",
+  "new": "底数 $a>0$ 且 $a\\neq1$，真数 $M,N>0$；换底公式 $\\log_a b=\\frac{\\log_c b}{\\log_c a}$（$c>0,c\\neq1,b>0$）；$\\lg x=\\log_{10}x$，$\\ln x=\\log_e x$。"
+ },
+ {
+  "id": "A6-09",
+  "field": "note",
+  "old": "$a^{\\log_a N}=N$，$\\log_a a^x=x$，$\\log_a 1=0$，$\\log_a a=1$；常用于化简与解指数方程。",
+  "new": "底数 $a,b$ 均大于 0 且不等于 1，真数 $N>0$；$a^{\\log_a N}=N$，$\\log_a a^x=x$，$\\log_a 1=0$，$\\log_a a=1$；常用于化简与解指数方程。"
+ },
+ {
+  "id": "A6-10",
+  "field": "formula",
+  "old": "$y=\\log_a x\\iff x=a^y$",
+  "new": "$y=\\log_a x\\iff x=a^y\\ (a>0,a\\neq1,x>0)$"
+ },
+ {
+  "id": "A6-15",
+  "field": "note",
+  "old": "含周期 $T=\\frac{2\\pi}{|\\omega|}$、奇偶性、单调区间、对称轴 $x=\\frac{\\pi}{2}+k\\pi$、对称中心 $(k\\pi,0)$、最值。五点法作图。",
+  "new": "含周期 $T=\\frac{2\\pi}{|\\omega|}$、奇偶性、单调区间、对称轴 $x=\\frac{\\pi}{2}+k\\pi$、对称中心 $(k\\pi,0)$、最值；$y=\\tan x$ 的定义域为 $x\\neq\\frac\\pi2+k\\pi$。五点法作图。"
+ },
+ {
+  "id": "A6-16",
+  "field": "note",
+  "old": "注意余弦和差公式符号与正弦相反；降幂与倍角互为逆用。半角、和差化积、积化和差在新教材降为选学/习题。",
+  "new": "注意余弦和差公式符号与正弦相反；$\\tan$ 的和差公式要求 $1\\mp\\tan\\alpha\\tan\\beta\\neq0$ 且各 $\\tan$ 有意义；降幂与倍角互为逆用。半角、和差化积、积化和差在新教材降为选学/习题。"
+ },
+ {
+  "id": "A6-17",
+  "field": "note",
+  "old": "$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi)$，$\\tan\\varphi=\\frac ba$，$\\varphi$ 的象限由 $a,b$ 符号定；$A$ 为振幅、$T=\\frac{2\\pi}{|\\omega|}$、$\\varphi$ 为初相。",
+  "new": "$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi)$；当 $a\\neq0$ 时 $\\tan\\varphi=\\frac ba$，$a=0$ 时取 $\\varphi=\\frac\\pi2$；$\\varphi$ 的象限由 $a,b$ 符号定；$A$ 为振幅、$T=\\frac{2\\pi}{|\\omega|}$、$\\varphi$ 为初相。"
+ },
+ {
+  "id": "A7-07",
+  "field": "formula",
+  "old": "$(x^n)'=nx^{n-1}$；$(\\sin x)'=\\cos x$；$(\\cos x)'=-\\sin x$；$(e^x)'=e^x$；$(a^x)'=a^x\\ln a$；$(\\ln x)'=\\frac1x$；$(\\log_a x)'=\\frac{1}{x\\ln a}$",
+  "new": "$(x^n)'=nx^{n-1}$；$(\\sin x)'=\\cos x$；$(\\cos x)'=-\\sin x$；$(e^x)'=e^x$；$(a^x)'=a^x\\ln a\\ (a>0,a\\neq1)$；$(\\ln x)'=\\frac1x\\ (x>0)$；$(\\log_a x)'=\\frac{1}{x\\ln a}\\ (a>0,a\\neq1,x>0)$"
+ },
+ {
+  "id": "A7-09",
+  "field": "formula",
+  "old": "$f'(x)>0\\Rightarrow$ 递增；$f'(x)<0\\Rightarrow$ 递减；$f'(x_0)=0$ 且两侧异号 $\\Rightarrow$ 极值点",
+  "new": "在区间 $I$ 上，$f'(x)>0\\Rightarrow$ 递增；$f'(x)<0\\Rightarrow$ 递减；$f'(x_0)=0$ 且两侧异号 $\\Rightarrow$ 极值点"
+ },
+ {
+  "id": "A7-10",
+  "field": "formula",
+  "old": "$f(x)\\ge0\\ \\forall x\\iff f(x)_{\\min}\\ge0$；$f(x)\\ge0\\ \\exists x\\iff f(x)_{\\max}\\ge0$",
+  "new": "$f(x)\\ge0\\ \\forall x\\in I\\iff f(x)_{\\min}\\ge0$（最小值存在时）；$f(x)\\ge0\\ \\exists x\\in I\\iff f(x)_{\\max}\\ge0$"
+ },
+ {
+  "id": "A8-02",
+  "field": "formula",
+  "old": "$(a+b\\mathrm{i})(c+d\\mathrm{i})=(ac-bd)+(ad+bc)\\mathrm{i}$；$\\frac{a+b\\mathrm{i}}{c+d\\mathrm{i}}=\\frac{(a+b\\mathrm{i})(c-d\\mathrm{i})}{c^2+d^2}$",
+  "new": "$(a+b\\mathrm{i})(c+d\\mathrm{i})=(ac-bd)+(ad+bc)\\mathrm{i}$；$\\frac{a+b\\mathrm{i}}{c+d\\mathrm{i}}=\\frac{(a+b\\mathrm{i})(c-d\\mathrm{i})}{c^2+d^2}\\ (c,d\\text{ 不同时为 }0)$"
+ },
+ {
+  "id": "A8-04",
+  "field": "formula",
+  "old": "$z=a+b\\mathrm{i}$ 对应复平面上的点 $Z(a,b)$ 与向量 $\\overrightarrow{OZ}$；$|z_1-z_2|=$ 对应两点间的距离",
+  "new": "$z=a+b\\mathrm{i}$ 对应复平面上的点 $Z(a,b)$ 与向量 $\\overrightarrow{OZ}$；$|z_1-z_2|=\\sqrt{(a_1-a_2)^2+(b_1-b_2)^2}$"
+ },
+ {
+  "id": "B2-08",
+  "field": "formula",
+  "old": "内角和 $=(n-2)\\times180^\\circ$；外角和 $=360^\\circ$",
+  "new": "内角和 $=(n-2)\\times180^\\circ\\ (n\\ge3)$；外角和 $=360^\\circ$"
+ },
+ {
+  "id": "B3-04",
+  "field": "note",
+  "old": "同弧或等弧所对的圆周角相等；直径所对的圆周角是直角（$90^\\circ$ 的圆周角所对的弦是直径）。",
+  "new": "同弧或等弧所对的圆周角相等；$\\angle APB$ 与 $\\angle AOB$ 所对为同一条弧且 $P$ 在圆上，才有 $\\angle APB=\\frac12\\angle AOB$；直径所对的圆周角是直角（$90^\\circ$ 的圆周角所对的弦是直径）。"
+ },
+ {
+  "id": "B5-02",
+  "field": "note",
+  "old": "垂直的斜率条件要求两直线斜率都存在；否则用 $A_1A_2+B_1B_2=0$。",
+  "new": "垂直的斜率条件要求两直线斜率都存在；否则用 $A_1A_2+B_1B_2=0$。夹角公式要求 $1+k_1k_2\\neq0$（两直线垂直时取 $90^\\circ$）。"
+ },
+ {
+  "id": "B5-10",
+  "field": "formula",
+  "old": "$|AB|=\\sqrt{1+k^2}\\,|x_1-x_2|=\\sqrt{1+k^2}\\cdot\\frac{\\sqrt\\Delta}{|a|}$；点差法求中点弦斜率",
+  "new": "$|AB|=\\sqrt{1+k^2}\\,|x_1-x_2|=\\sqrt{1+k^2}\\cdot\\frac{\\sqrt\\Delta}{|a|}\\ (\\Delta\\ge0,a\\neq0)$；点差法求中点弦斜率"
+ },
+ {
+  "id": "B5-10",
+  "field": "note",
+  "old": "设而不求：联立后用韦达定理，不求出具体根。注意符号冲突——联立后二次方程的二次项系数与椭圆的 $a$ 不是同一个量，弦长公式里 $|a|$ 指前者。",
+  "new": "设而不求：联立后用韦达定理，不求出具体根；斜率不存在时另设 $x=x_0$。注意符号冲突——联立后二次方程的二次项系数与椭圆的 $a$ 不是同一个量，弦长公式里 $|a|$ 指前者。"
+ },
+ {
+  "id": "B6-01",
+  "field": "formula",
+  "old": "$\\vec a+\\vec b$；$\\lambda\\vec a$；共线 $\\vec a=\\lambda\\vec b$",
+  "new": "$\\vec a+\\vec b$；$\\lambda\\vec a$；共线 $\\vec a=\\lambda\\vec b\\ (\\vec b\\neq\\vec0)$"
+ },
+ {
+  "id": "B6-03",
+  "field": "note",
+  "old": "$\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$；数量积的几何意义是『投影 × 模长』（投影向量为 2019 版新增）。",
+  "new": "$\\cos\\theta=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$（要求 $\\vec a,\\vec b$ 均非零）；数量积的几何意义是『投影 × 模长』（投影向量为 2019 版新增）。"
+ },
+ {
+  "id": "B6-07",
+  "field": "note",
+  "old": "二面角要先判断是锐角还是钝角，仅取绝对值会丢符号；异面直线角取 $\\cos\\theta=\\frac{|\\vec a\\cdot\\vec b|}{|\\vec a||\\vec b|}$。",
+  "new": "二面角要先判断是锐角还是钝角，仅取绝对值会丢符号；异面直线角取 $\\cos\\theta=\\frac{|\\vec a\\cdot\\vec b|}{|\\vec a||\\vec b|}$。法向量与方向向量都必须非零。"
+ },
+ {
+  "id": "C1-01",
+  "field": "formula",
+  "old": "$\\text{百分比}=\\frac{\\text{部分}}{\\text{总量}}\\times100\\%$",
+  "new": "$\\text{百分比}=\\frac{\\text{部分}}{\\text{总量}}\\times100\\%\\ (\\text{总量}>0)$"
+ },
+ {
+  "id": "C1-02",
+  "field": "formula",
+  "old": "$\\text{圆心角}=\\frac{\\text{该部分}}{\\text{总量}}\\times360^\\circ$",
+  "new": "$\\text{圆心角}=\\frac{\\text{该部分}}{\\text{总量}}\\times360^\\circ\\ (\\text{总量}>0)$"
+ },
+ {
+  "id": "C1-04",
+  "field": "formula",
+  "old": "$\\text{频率}=\\frac{\\text{频数}}{\\text{数据总数}}$；$0\\le\\text{频率}\\le1$，$\\sum\\text{频率}=1$",
+  "new": "$\\text{频率}=\\frac{\\text{频数}}{\\text{数据总数}}\\ (\\text{数据总数}>0)$；$0\\le\\text{频率}\\le1$，$\\sum\\text{频率}=1$"
+ },
+ {
+  "id": "C1-06",
+  "field": "formula",
+  "old": "$\\bar x=\\frac1n\\sum_{i=1}^n x_i$；$\\bar x=\\frac{\\sum x_if_i}{\\sum f_i}$",
+  "new": "$\\bar x=\\frac1n\\sum_{i=1}^n x_i$；$\\bar x=\\frac{\\sum x_if_i}{\\sum f_i}\\ (\\sum f_i\\neq0)$"
+ },
+ {
+  "id": "C1-08",
+  "field": "formula",
+  "old": "第 $p$ 百分位数：至少有 $p\\%$ 的数据不超过它",
+  "new": "第 $p$ 百分位数（$0<p<100$）：至少有 $p\\%$ 的数据不超过它，且至少有 $(100-p)\\%$ 的数据不小于它"
+ },
+ {
+  "id": "C1-10",
+  "field": "formula",
+  "old": "$\\bar x=\\frac{n_1\\bar x_1+n_2\\bar x_2}{n_1+n_2}$",
+  "new": "$\\bar x=\\frac{n_1\\bar x_1+n_2\\bar x_2}{n_1+n_2}\\ (n_1+n_2>0)$"
+ },
+ {
+  "id": "C2-05",
+  "field": "formula",
+  "old": "$P(A)=\\frac{n(A)}{n(\\Omega)}$（各基本事件等可能）",
+  "new": "$P(A)=\\frac{n(A)}{n(\\Omega)}\\ (n(\\Omega)>0)$（各基本事件等可能）"
+ },
+ {
+  "id": "C3-02",
+  "field": "formula",
+  "old": "$A_n^m=\\frac{n!}{(n-m)!}$；$C_n^m=\\frac{n!}{m!(n-m)!}$；$C_n^m=C_n^{n-m}$；$C_n^m+C_n^{m-1}=C_{n+1}^m$",
+  "new": "$A_n^m=\\frac{n!}{(n-m)!}\\ (n\\ge m\\ge0)$；$C_n^m=\\frac{n!}{m!(n-m)!}\\ (0\\le m\\le n)$；$C_n^m=C_n^{n-m}$；$C_n^m+C_n^{m-1}=C_{n+1}^m$"
+ },
+ {
+  "id": "C3-04",
+  "field": "formula",
+  "old": "$(a+b)^n=\\sum_{k=0}^n C_n^ka^{n-k}b^k$；$T_{k+1}=C_n^ka^{n-k}b^k$；$\\sum C_n^k=2^n$",
+  "new": "$(a+b)^n=\\sum_{k=0}^n C_n^ka^{n-k}b^k\\ (n\\in\\mathbb{N}^*)$；$T_{k+1}=C_n^ka^{n-k}b^k$；$\\sum C_n^k=2^n$"
+ },
+ {
+  "id": "C3-05",
+  "field": "formula",
+  "old": "$P(B\\mid A)=\\frac{P(AB)}{P(A)}\\ (P(A)>0)$；$P(B)=\\sum_i P(A_i)P(B\\mid A_i)$；$P(A_i\\mid B)=\\frac{P(A_i)P(B\\mid A_i)}{P(B)}$",
+  "new": "$P(B\\mid A)=\\frac{P(AB)}{P(A)}\\ (P(A)>0)$；$P(B)=\\sum_i P(A_i)P(B\\mid A_i)$；$P(A_i\\mid B)=\\frac{P(A_i)P(B\\mid A_i)}{P(B)}\\ (P(B)>0)$"
+ },
+ {
+  "id": "C3-08",
+  "field": "formula",
+  "old": "$X\\sim B(n,p)$：$P(X=k)=C_n^kp^k(1-p)^{n-k}$，$E=np$，$D=np(1-p)$；超几何：$P(X=k)=\\frac{C_M^kC_{N-M}^{n-k}}{C_N^n}$，$E=n\\frac MN$",
+  "new": "$X\\sim B(n,p)$：$P(X=k)=C_n^kp^k(1-p)^{n-k}\\ (0\\le p\\le1,n\\in\\mathbb{N}^*)$，$E=np$，$D=np(1-p)$；超几何：$P(X=k)=\\frac{C_M^kC_{N-M}^{n-k}}{C_N^n}$，$E=n\\frac MN$"
+ },
+ {
+  "id": "C3-09",
+  "field": "formula",
+  "old": "$X\\sim N(\\mu,\\sigma^2)$，$f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$；$P(\\mu-\\sigma<X<\\mu+\\sigma)\\approx0.6827$，$2\\sigma$ 约 $0.9545$，$3\\sigma$ 约 $0.9973$",
+  "new": "$X\\sim N(\\mu,\\sigma^2)\\ (\\sigma>0)$，$f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$；$P(\\mu-\\sigma<X<\\mu+\\sigma)\\approx0.6827$，$2\\sigma$ 约 $0.9545$，$3\\sigma$ 约 $0.9973$"
+ },
+ {
+  "id": "C4-02",
+  "field": "note",
+  "old": "$|r|$ 越接近 1 线性相关性越强；$R^2$ 表示回归模型能解释的变异比例，是 2019 版新增。",
+  "new": "$|r|$ 越接近 1 线性相关性越强；$R^2$ 表示回归模型能解释的变异比例，是 2019 版新增。计算要求分母不为 0，即样本 $x$、$y$ 不能全相等。"
+ },
+ {
+  "id": "C4-03",
+  "field": "note",
+  "old": "回归直线必过样本中心点 $(\\bar x,\\bar y)$，可用于快速验算。",
+  "new": "回归直线必过样本中心点 $(\\bar x,\\bar y)$，可用于快速验算；最小二乘估计要求 $x_i$ 不全相等（分母不为 0）。"
+ },
+ {
+  "id": "C4-05",
+  "field": "note",
+  "old": "$K^2$ 越大，『两变量独立』越不可信；需与临界值表比较后下结论，不能说『证明有关』。",
+  "new": "$K^2$ 越大，『两变量独立』越不可信；需与临界值表比较后下结论，不能说『证明有关』。计算要求各格频数均为正，否则公式无意义。"
+ },
+ {
+  "id": "D1-01",
+  "field": "formula",
+  "old": "$a-b=a+(-b)$；$a\\div b=a\\times\\frac1b$；$a^n=\\underbrace{a\\cdots a}_n$",
+  "new": "$a-b=a+(-b)$；$a\\div b=a\\times\\frac1b\\ (b\\neq0)$；$a^n=\\underbrace{a\\cdots a}_n$"
+ },
+ {
+  "id": "D4-01",
+  "field": "formula",
+  "old": "$f(x)=0$ 的根 $\\iff$ 图像与 $x$ 轴交点 $\\iff$ 两函数图像交点",
+  "new": "$f(x)=0$ 的根 $\\iff$ $y=f(x)$ 与 $x$ 轴交点的横坐标；$f(x)=g(x)$ 的根 $\\iff$ $y=f(x)$ 与 $y=g(x)$ 图像交点的横坐标"
+ },
+ {
+  "id": "D4-01",
+  "field": "note",
+  "old": "把方程问题转成函数问题（看零点个数、最值），把不等式问题转成函数最值问题。",
+  "new": "把方程问题转成函数问题（看零点个数、最值），把不等式问题转成函数最值问题；常用 $F(x)=f(x)-g(x)$ 构造差函数。"
+ },
+ {
+  "id": "D4-01",
+  "field": "applies_to",
+  "old": [
+   "A5",
+   "A6",
+   "A7",
+   "B5"
+  ],
+  "new": [
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "B5"
+  ]
+ },
+ {
+  "id": "D5-01",
+  "field": "formula",
+  "old": "设 $t=x+\\frac1x\\Rightarrow x^2+\\frac1{x^2}=t^2-2$；设 $t=\\sin x$",
+  "new": "设 $t=x+\\frac1x\\ (x\\neq0)\\Rightarrow x^2+\\frac1{x^2}=t^2-2$；设 $t=\\sin x\\ (t\\in[-1,1])$，把三角式化为代数式"
+ },
+ {
+  "id": "D5-01",
+  "field": "note",
+  "old": "把某个式子看作一个整体参与运算；换元必须同步换定义域（新元的取值范围）。",
+  "new": "把某个式子看作一个整体参与运算；换元必须同步换定义域/值域（新元的取值范围），并注意新元范围对根的个数的影响。"
+ },
+ {
+  "id": "D6-04",
+  "field": "formula",
+  "old": "$ax^2+bx+c=a\\left(x+\\frac b{2a}\\right)^2+\\frac{4ac-b^2}{4a}$；设 $y=kx+b$ 代入已知点求 $k,b$",
+  "new": "$ax^2+bx+c=a\\left(x+\\frac b{2a}\\right)^2+\\frac{4ac-b^2}{4a}\\ (a\\neq0)$；设 $y=kx+b$ 代入已知点求 $k,b$"
+ }
+]
