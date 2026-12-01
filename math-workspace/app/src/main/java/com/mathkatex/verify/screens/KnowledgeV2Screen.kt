@@ -700,9 +700,9 @@ private fun KnowledgePath(
                 track = track,
                 stage = stage,
                 stageName = stageName,
-                open = stageExpanded[stage] ?: (index == 0),
+                open = stageExpanded[stage] ?: false,
                 electiveOpen = electiveExpanded[stage] ?: false,
-                onToggle = { stageExpanded[stage] = !(stageExpanded[stage] ?: (index == 0)) },
+                onToggle = { stageExpanded[stage] = !(stageExpanded[stage] ?: false) },
                 onToggleElective = { electiveExpanded[stage] = !(electiveExpanded[stage] ?: false) },
                 onDetail = onDetail,
             )
