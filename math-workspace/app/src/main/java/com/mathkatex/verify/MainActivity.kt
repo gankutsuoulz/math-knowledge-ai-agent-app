@@ -45,7 +45,7 @@ import com.mathkatex.verify.screens.FavoritesScreen
 import com.mathkatex.verify.screens.FormulaConvertScreen
 import com.mathkatex.verify.screens.HomeScreen
 import com.mathkatex.verify.screens.ImageEditScreen
-import com.mathkatex.verify.screens.KnowledgeScreen
+import com.mathkatex.verify.screens.KnowledgeV2Screen
 import com.mathkatex.verify.screens.LibraryScreen
 import com.mathkatex.verify.screens.MineScreen
 import com.mathkatex.verify.screens.PhotoSolveScreen
@@ -139,13 +139,7 @@ fun MathAppNavigation() {
             modifier = Modifier.padding(paddingValues),
         ) {
             composable(Screen.Home.route) { HomeScreen(navController) }
-            composable(Screen.Knowledge.route) {
-                KnowledgeScreen(
-                    onStartPractice = { id ->
-                        navController.navigate("${Screen.Practice.route}?knowledgeId=$id")
-                    }
-                )
-            }
+            composable(Screen.Knowledge.route) { KnowledgeV2Screen() }
             composable(Screen.Mine.route) { MineScreen(navController) }
             composable(Screen.PhotoSolve.route) {
                 PhotoSolveScreen(

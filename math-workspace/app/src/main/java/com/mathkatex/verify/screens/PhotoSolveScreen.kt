@@ -730,14 +730,6 @@ fun PhotoSolveScreen(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     OutlinedButton(
-                                        onClick = { showAddToLibrary = true },
-                                        modifier = Modifier.weight(1f).height(42.dp),
-                                        shape = RoundedCornerShape(12.dp),
-                                        contentPadding = PaddingValues(0.dp)
-                                    ) {
-                                        Text("加入题库", fontSize = 12.sp)
-                                    }
-                                    OutlinedButton(
                                         onClick = {
                                             currentStep = PhotoSolveStep.Idle
                                             selectedBitmap?.recycle()
@@ -752,51 +744,6 @@ fun PhotoSolveScreen(
                                         Text("重新拍照", fontSize = 12.sp, color = colors.text2)
                                     }
 
-                                    OutlinedButton(
-                                        onClick = {
-                                            val current = result ?: return@OutlinedButton
-                                            val id = photoRecordId ?: ("PHOTO_" + System.currentTimeMillis()).also { photoRecordId = it }
-                                            scope.launch {
-                                                val imagePath = withContext(Dispatchers.IO) {
-                                                    try {
-                                                        val dir = File(context.filesDir, "photo_solves").apply { mkdirs() }
-                                                        val f = File(dir, "$id.jpg")
-                                                        selectedBitmap?.compress(Bitmap.CompressFormat.JPEG, 85, f.outputStream())
-                                                        f.absolutePath
-                                                    } catch (e: Exception) {
-                                                        LogFileManager.logError("PhotoSolve", "save photo failed: ${e.message}", e)
-                                                        ""
-                                                    }
-                                                }
-                                                val structured = current.structured
-                                                val knowledgeIds = withContext(Dispatchers.IO) {
-                                                    structured?.knowledge.orEmpty().mapNotNull {
-                                                        KnowledgeRepository.resolveKnowledgeId(it)
-                                                    }.distinct().joinToString(",")
-                                                }
-                                                PhotoSolveRepository.save(
-                                                    PhotoSolveRecordEntity(
-                                                        id = id,
-                                                        question = structured?.question ?: current.rawResponse.take(1500),
-                                                        rawResponse = current.rawResponse,
-                                                        structuredJson = structured?.let { Gson().toJson(it) } ?: "",
-                                                        knowledgeIds = knowledgeIds,
-                                                        imagePath = imagePath,
-                                                        favorite = true,
-                                                        createdAt = System.currentTimeMillis(),
-                                                    )
-                                                )
-                                                photoFavorited = true
-                                                Toast.makeText(context, "已收藏到我的收藏", Toast.LENGTH_SHORT).show()
-                                            }
-                                        },
-                                        enabled = !photoFavorited,
-                                        modifier = Modifier.weight(1f).height(42.dp),
-                                        shape = RoundedCornerShape(12.dp),
-                                        contentPadding = PaddingValues(0.dp)
-                                    ) {
-                                        Text(if (photoFavorited) "已收藏" else "收藏", fontSize = 12.sp)
-                                    }
                                 }
                             }
                         }
