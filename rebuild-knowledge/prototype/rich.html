@@ -78,7 +78,7 @@ details .a{margin-top:8px;color:var(--green);font-size:12px;line-height:1.8}
 </head>
 <body>
 <div class="page">
-  <header class="top"><div class="brand"><i></i>知识点精讲 <span class="tag">原型</span></div><p>30 个高频核心知识点，看看“讲透”之后长什么样。</p></header>
+  <header class="top"><div class="brand"><i></i>知识点精讲 <span class="tag">原型</span></div><p>全量 202 个知识点，看看“讲透”之后长什么样。</p></header>
   <div class="picker"><select id="picker" aria-label="选择知识点"></select></div>
   <nav class="nav" id="nav"></nav>
   <main id="content"></main>
@@ -171,6 +171,7 @@ async function boot(){
     current=params.get('id')||ids[0];
     if(!rich.points[current])current=ids[0];
     const nav=$('#nav');ids.forEach(id=>nav.appendChild(navBtn(id)));
+    if(ids.length>60) nav.style.display='none';
     const picker=$('#picker');
     ids.forEach(id=>{const k=byId.get(id);const o=document.createElement('option');o.value=id;o.textContent=`${k?k.track:'?'} · ${k?k.name:id}`;picker.appendChild(o);});
     picker.value=current;picker.onchange=()=>{location.href='rich.html?id='+encodeURIComponent(picker.value);};
