@@ -1,5 +1,8 @@
 package com.mathkatex.verify.screens
 
+import android.os.Handler
+import android.os.Looper
+import android.webkit.JavascriptInterface
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -36,7 +39,7 @@ import com.mathkatex.verify.ui.theme.LocalAppColors
 
 private const val KATEX_BASE = "file:///android_asset/katex"
 @Composable
-fun KnowledgeRichScreen(id: String, onBack: () -> Unit) {
+fun KnowledgeRichScreen(id: String, onBack: () -> Unit, onOpenPoint: (String) -> Unit) {
     val colors = LocalAppColors.current
     val point = KnowledgeV2Repository.get(id)
     val rich = KnowledgeRichRepository.get(id)
@@ -66,13 +69,18 @@ fun KnowledgeRichScreen(id: String, onBack: () -> Unit) {
         } else {
             val dark = colors.background.luminance() < 0.5f
             val html = remember(point.id, rich, dark) { buildRichHtml(point, rich, dark) }
-            RichHtmlView(html, colors.background.toArgb(), Modifier.fillMaxWidth().weight(1f))
+            RichHtmlView(
+                html = html,
+                bgColor = colors.background.toArgb(),
+                onOpenPoint = onOpenPoint,
+                modifier = Modifier.fillMaxWidth().weight(1f),
+            )
         }
     }
 }
 
 @Composable
-private fun RichHtmlView(html: String, bgColor: Int, modifier: Modifier = Modifier) {
+private fun RichHtmlView(html: String, bgColor: Int, onOpenPoint: (String) -> Unit, modifier: Modifier = Modifier) {
     AndroidView(
         factory = { context ->
             WebView(context).apply {
@@ -89,6 +97,12 @@ private fun RichHtmlView(html: String, bgColor: Int, modifier: Modifier = Modifi
                     mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                 }
                 webViewClient = WebViewClient()
+                addJavascriptInterface(object {
+                    @JavascriptInterface
+                    fun openPoint(id: String) {
+                        Handler(Looper.getMainLooper()).post { onOpenPoint(id) }
+                    }
+                }, "MathKB")
                 isHorizontalScrollBarEnabled = false
                 isVerticalScrollBarEnabled = false
                 overScrollMode = WebView.OVER_SCROLL_NEVER
@@ -145,7 +159,7 @@ private fun buildRichHtml(point: KnowledgePoint, rich: RichPoint, dark: Boolean)
         append("<div class=\"card connections\"><h2>相关知识点</h2><div class=\"conn-wrap\">")
         rich.connections.forEach { conn ->
             val name = KnowledgeV2Repository.get(conn.id)?.name ?: conn.id
-            append("<span class=\"conn\"><b>").append(html(name)).append("</b><small>").append(html(conn.reason)).append("</small></span>")
+            append("<a class=\"conn\" href=\"javascript:void(0)\" onclick=\"MathKB.openPoint('").append(conn.id).append("')\"><b>").append(html(name)).append("</b><small>").append(html(conn.reason)).append("</small></a>")
         }
         append("</div></div>")
     }
@@ -226,7 +240,7 @@ h1{margin:6px 0 7px;font-size:23px;line-height:1.32;letter-spacing:-.3px}
 .pitfalls ul{margin:0;padding-left:17px;color:#78350f;font-size:12.5px;line-height:1.9}
 .pitfalls li{margin-bottom:5px}
 .conn-wrap{display:flex;flex-wrap:wrap;gap:6px}
-.conn{display:inline-block;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:#fbfdff;color:var(--text2);font-size:11px;line-height:1.45;max-width:100%}
+.conn{display:inline-block;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:#fbfdff;color:var(--text2);font-size:11px;line-height:1.45;max-width:100%;text-decoration:none;cursor:pointer}
 .conn b{display:block;color:var(--text);font-size:11px}.conn small{display:block;color:var(--text3);font-size:9.5px;margin-top:2px}
 .selfcheck details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:7px}
 .selfcheck summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--text2);line-height:1.7}

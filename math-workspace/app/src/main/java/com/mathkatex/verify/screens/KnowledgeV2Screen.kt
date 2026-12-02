@@ -174,7 +174,11 @@ private fun KnowledgeV2Content() {
             onBack = { goBack() },
             onDetail = { navigate(KV2View.Detail(it)) },
         )
-        is KV2View.Rich -> KnowledgeRichScreen(id = v.id, onBack = { goBack() })
+        is KV2View.Rich -> KnowledgeRichScreen(
+            id = v.id,
+            onBack = { goBack() },
+            onOpenPoint = { target -> if (KnowledgeV2Repository.get(target) != null) navigate(KV2View.Detail(target)) },
+        )
         is KV2View.Path -> KnowledgePath(
             colors = colors,
             track = v.track,
