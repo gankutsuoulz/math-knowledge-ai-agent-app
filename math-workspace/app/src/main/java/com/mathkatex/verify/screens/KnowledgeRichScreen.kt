@@ -159,7 +159,7 @@ private fun buildRichHtml(point: KnowledgePoint, rich: RichPoint, dark: Boolean)
         append("<div class=\"card connections\"><h2>相关知识点</h2><div class=\"conn-wrap\">")
         rich.connections.forEach { conn ->
             val name = KnowledgeV2Repository.get(conn.id)?.name ?: conn.id
-            append("<a class=\"conn\" href=\"javascript:void(0)\" onclick=\"MathKB.openPoint('").append(conn.id).append("')\"><b>").append(html(name)).append("</b><small>").append(html(conn.reason)).append("</small></a>")
+            append("<a class=\"conn\" href=\"javascript:void(0)\" onclick=\"MathKB.openPoint('").append(conn.id).append("')\"><small class=\"conn-id\">").append(html(conn.id)).append("</small><b>").append(html(name)).append("</b><small>").append(html(conn.reason)).append("</small></a>")
         }
         append("</div></div>")
     }
@@ -241,7 +241,7 @@ h1{margin:6px 0 7px;font-size:23px;line-height:1.32;letter-spacing:-.3px}
 .pitfalls li{margin-bottom:5px}
 .conn-wrap{display:flex;flex-wrap:wrap;gap:6px}
 .conn{display:inline-block;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:#fbfdff;color:var(--text2);font-size:11px;line-height:1.45;max-width:100%;text-decoration:none;cursor:pointer}
-.conn b{display:block;color:var(--text);font-size:11px}.conn small{display:block;color:var(--text3);font-size:9.5px;margin-top:2px}
+.conn b{display:block;color:var(--text);font-size:11px}.conn small{display:block;color:var(--text3);font-size:9.5px;margin-top:2px}.conn .conn-id{display:block;color:var(--text3);font-size:9px;font-weight:800;letter-spacing:.2px;margin:0 0 1px}
 .selfcheck details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:7px}
 .selfcheck summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--text2);line-height:1.7}
 .selfcheck .a{margin-top:7px;color:var(--green);font-size:11.5px;line-height:1.75}

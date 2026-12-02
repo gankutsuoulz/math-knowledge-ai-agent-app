@@ -386,7 +386,11 @@ private fun KnowledgeRow(colors: AppColors, point: KnowledgePoint, fullTextOnly:
     ) {
         Column(Modifier.padding(13.dp)) {
             Row(verticalAlignment = Alignment.Top) {
-                Text(point.name, modifier = Modifier.weight(1f), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.text, lineHeight = 20.sp)
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Text(point.id, fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = colors.text3)
+                    Spacer(Modifier.width(5.dp))
+                    Text(point.name, modifier = Modifier.weight(1f), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.text, lineHeight = 20.sp)
+                }
                 Icon(Icons.Default.ChevronRight, contentDescription = null, tint = colors.text3, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.height(5.dp))
@@ -780,7 +784,11 @@ private fun PathNodeRow(colors: AppColors, point: KnowledgePoint, onDetail: (Str
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(point.name, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = colors.text, lineHeight = 18.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(point.id, fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = colors.text3)
+                Spacer(Modifier.width(5.dp))
+                Text(point.name, modifier = Modifier.weight(1f), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = colors.text, lineHeight = 18.sp)
+            }
             Text("${point.grade} · ${point.level} · ${point.stage}", fontSize = 10.sp, color = colors.text3)
         }
         Surface(
