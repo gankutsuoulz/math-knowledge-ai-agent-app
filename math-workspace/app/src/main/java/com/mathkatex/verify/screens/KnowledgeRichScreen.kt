@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +40,13 @@ import com.mathkatex.verify.ui.theme.LocalAppColors
 
 private const val KATEX_BASE = "file:///android_asset/katex"
 @Composable
-fun KnowledgeRichScreen(id: String, onBack: () -> Unit, onOpenPoint: (String) -> Unit) {
+fun KnowledgeRichScreen(
+    id: String,
+    onBack: () -> Unit,
+    onOpenPoint: (String) -> Unit,
+    initialScrollY: Int = 0,
+    onScrollY: (Int) -> Unit = {},
+) {
     val colors = LocalAppColors.current
     val point = KnowledgeV2Repository.get(id)
     val rich = KnowledgeRichRepository.get(id)
@@ -69,18 +76,29 @@ fun KnowledgeRichScreen(id: String, onBack: () -> Unit, onOpenPoint: (String) ->
         } else {
             val dark = colors.background.luminance() < 0.5f
             val html = remember(point.id, rich, dark) { buildRichHtml(point, rich, dark) }
-            RichHtmlView(
-                html = html,
-                bgColor = colors.background.toArgb(),
-                onOpenPoint = onOpenPoint,
-                modifier = Modifier.fillMaxWidth().weight(1f),
-            )
+            key(point.id) {
+                RichHtmlView(
+                    html = html,
+                    bgColor = colors.background.toArgb(),
+                    onOpenPoint = onOpenPoint,
+                    initialScrollY = initialScrollY,
+                    onScrollY = onScrollY,
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun RichHtmlView(html: String, bgColor: Int, onOpenPoint: (String) -> Unit, modifier: Modifier = Modifier) {
+private fun RichHtmlView(
+    html: String,
+    bgColor: Int,
+    onOpenPoint: (String) -> Unit,
+    initialScrollY: Int,
+    onScrollY: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     AndroidView(
         factory = { context ->
             WebView(context).apply {
@@ -96,7 +114,13 @@ private fun RichHtmlView(html: String, bgColor: Int, onOpenPoint: (String) -> Un
                     setSupportZoom(false)
                     mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                 }
-                webViewClient = WebViewClient()
+                webViewClient = object : WebViewClient() {
+                    override fun onPageFinished(view: WebView?, url: String?) {
+                        super.onPageFinished(view, url)
+                        if (initialScrollY > 0) view?.post { view.scrollTo(0, initialScrollY) }
+                    }
+                }
+                setOnScrollChangeListener { _, _, y, _, _ -> onScrollY(y) }
                 addJavascriptInterface(object {
                     @JavascriptInterface
                     fun openPoint(id: String) {

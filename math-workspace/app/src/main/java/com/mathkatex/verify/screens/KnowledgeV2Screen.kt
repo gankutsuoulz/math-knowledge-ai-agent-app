@@ -130,6 +130,7 @@ private fun KnowledgeV2Content() {
     val detailStates = remember { mutableMapOf<String, ScrollState>() }
     val stageExpanded = remember { mutableStateMapOf<String, Boolean>() }
     val electiveExpanded = remember { mutableStateMapOf<String, Boolean>() }
+    val richScroll = remember { mutableMapOf<String, Int>() }
 
     fun navigate(next: KV2View) {
         backStack.add(view)
@@ -178,6 +179,8 @@ private fun KnowledgeV2Content() {
             id = v.id,
             onBack = { goBack() },
             onOpenPoint = { target -> if (KnowledgeV2Repository.get(target) != null) navigate(KV2View.Detail(target)) },
+            initialScrollY = richScroll[v.id] ?: 0,
+            onScrollY = { richScroll[v.id] = it },
         )
         is KV2View.Path -> KnowledgePath(
             colors = colors,
