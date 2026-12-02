@@ -1060,7 +1060,7 @@
    "B5-01"
   ],
   "formula": "$P(x,y)$；象限符号：Ⅰ$(+,+)$ Ⅱ$(-,+)$ Ⅲ$(-,-)$ Ⅳ$(+,-)$",
-  "note": "(x,y)\\xrightarrow{\\text{右移 }a}(x+a,y)；(x,y)\\xrightarrow{\\text{上移 }b}(x,y+b)。坐标轴上的点不属于任何象限；是数对→直线方程→解析几何的桥梁。",
+  "note": "$(x,y)\\xrightarrow{\\text{右移 }a}(x+a,y)$；$(x,y)\\xrightarrow{\\text{上移 }b}(x,y+b)$。坐标轴上的点不属于任何象限；是数对→直线方程→解析几何的桥梁。",
   "scenario": [
    "高频计算模型"
   ],
@@ -1441,45 +1441,6 @@
   "global_order": 36
  },
  {
-  "id": "A4-13",
-  "name": "分式方程与验根",
-  "aliases": [
-   "分式方程",
-   "增根",
-   "验根",
-   "交叉相乘"
-  ],
-  "grade": "初二",
-  "grade_order": 4,
-  "track": "A",
-  "track_name": "数与式：从数感到变化率",
-  "stage": "A4",
-  "stage_name": "方程与不等式",
-  "stage_order": 4,
-  "domain": "数与代数",
-  "level": "L2",
-  "kind": "concept",
-  "status": "必学",
-  "prereq": [
-   "A3-09",
-   "A4-01"
-  ],
-  "next": [],
-  "links": [],
-  "formula": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc\\ (b,d\\neq0)$（去分母后必须验根）",
-  "note": "去分母可能引入增根，必须代回最简公分母检验不等于 0；$ad=bc$ 的等价变形要求 $b,d\\neq0$。",
-  "scenario": [
-   "高频计算模型"
-  ],
-  "method": [
-   "运算法则",
-   "换元法",
-   "配方法"
-  ],
-  "applies_to": [],
-  "global_order": 42
- },
- {
   "id": "A3-11",
   "name": "二次根式：概念、性质与运算",
   "aliases": [
@@ -1586,8 +1547,8 @@
   "next": [
    "A4-02",
    "A4-03",
-   "A4-13",
    "A4-04",
+   "A4-13",
    "A6-01"
   ],
   "links": [],
@@ -1684,6 +1645,45 @@
   ],
   "applies_to": [],
   "global_order": 41
+ },
+ {
+  "id": "A4-13",
+  "name": "分式方程与验根",
+  "aliases": [
+   "分式方程",
+   "增根",
+   "验根",
+   "交叉相乘"
+  ],
+  "grade": "初二",
+  "grade_order": 4,
+  "track": "A",
+  "track_name": "数与式：从数感到变化率",
+  "stage": "A4",
+  "stage_name": "方程与不等式",
+  "stage_order": 4,
+  "domain": "数与代数",
+  "level": "L2",
+  "kind": "concept",
+  "status": "必学",
+  "prereq": [
+   "A3-09",
+   "A4-01"
+  ],
+  "next": [],
+  "links": [],
+  "formula": "$\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc\\ (b,d\\neq0)$（去分母后必须验根）",
+  "note": "去分母可能引入增根，必须代回最简公分母检验不等于 0；$ad=bc$ 的等价变形要求 $b,d\\neq0$。",
+  "scenario": [
+   "高频计算模型"
+  ],
+  "method": [
+   "运算法则",
+   "换元法",
+   "配方法"
+  ],
+  "applies_to": [],
+  "global_order": 42
  },
  {
   "id": "A4-04",
@@ -1892,51 +1892,6 @@
   ],
   "applies_to": [],
   "global_order": 47
- },
- {
-  "id": "A6-19",
-  "name": "一元二次不等式与「三个二次」",
-  "aliases": [
-   "一元二次不等式",
-   "三个二次",
-   "二次函数方程不等式",
-   "解一元二次不等式"
-  ],
-  "grade": "高一",
-  "grade_order": 6,
-  "track": "A",
-  "track_name": "数与式：从数感到变化率",
-  "stage": "A6",
-  "stage_name": "基本初等函数（螺旋上升）",
-  "stage_order": 6,
-  "domain": "数与代数",
-  "level": "L2",
-  "kind": "concept",
-  "status": "必学",
-  "prereq": [
-   "A4-08",
-   "A4-05",
-   "A6-04"
-  ],
-  "next": [
-   "A7-10"
-  ],
-  "links": [
-   "A6-04",
-   "D2-01"
-  ],
-  "formula": "$ax^2+bx+c>0\\ (a>0,\\ \\Delta>0)\\Rightarrow x<x_1$ 或 $x>x_2$",
-  "note": "二次函数图像 → 方程的根 → 不等式的解集，三者同源。$a>0$ 且 $\\Delta<0$ 时解集为 $\\mathbb{R}$；$a<0$ 先化为正开口再解。口诀「大于取两边，小于取中间」。",
-  "scenario": [
-   "高频计算模型"
-  ],
-  "method": [
-   "消元法",
-   "配方法",
-   "换元法"
-  ],
-  "applies_to": [],
-  "global_order": 63
  },
  {
   "id": "A4-10",
@@ -2571,6 +2526,51 @@
   ],
   "applies_to": [],
   "global_order": 62
+ },
+ {
+  "id": "A6-19",
+  "name": "一元二次不等式与「三个二次」",
+  "aliases": [
+   "一元二次不等式",
+   "三个二次",
+   "二次函数方程不等式",
+   "解一元二次不等式"
+  ],
+  "grade": "高一",
+  "grade_order": 6,
+  "track": "A",
+  "track_name": "数与式：从数感到变化率",
+  "stage": "A6",
+  "stage_name": "基本初等函数（螺旋上升）",
+  "stage_order": 6,
+  "domain": "数与代数",
+  "level": "L2",
+  "kind": "concept",
+  "status": "必学",
+  "prereq": [
+   "A4-08",
+   "A4-05",
+   "A6-04"
+  ],
+  "next": [
+   "A7-10"
+  ],
+  "links": [
+   "A6-04",
+   "D2-01"
+  ],
+  "formula": "$ax^2+bx+c>0\\ (a>0,\\ \\Delta>0)\\Rightarrow x<x_1$ 或 $x>x_2$",
+  "note": "二次函数图像 → 方程的根 → 不等式的解集，三者同源。$a>0$ 且 $\\Delta<0$ 时解集为 $\\mathbb{R}$；$a<0$ 先化为正开口再解。口诀「大于取两边，小于取中间」。",
+  "scenario": [
+   "高频计算模型"
+  ],
+  "method": [
+   "消元法",
+   "配方法",
+   "换元法"
+  ],
+  "applies_to": [],
+  "global_order": 63
  },
  {
   "id": "A6-05",
