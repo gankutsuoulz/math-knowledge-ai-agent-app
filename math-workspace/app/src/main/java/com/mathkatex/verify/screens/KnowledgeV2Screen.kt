@@ -203,16 +203,19 @@ private fun KnowledgeHome(
 ) {
     val all = KnowledgeV2Repository.points
     val filtering = query.isNotBlank() || grade != "全部" || level != "全部"
-    val results = remember(query, grade, level) {
+    val results: List<KnowledgeV2Repository.KnowledgeSearchHit> = remember(query, grade, level) {
         when {
-            query.isNotBlank() -> KnowledgeV2Repository.search(query, grade, level)
+            query.isNotBlank() -> KnowledgeV2Repository.searchWithFullText(query, grade, level).hits
             filtering -> all.filter { it.status != "已删除" }
                 .filter { grade == "全部" || it.grade == grade }
                 .filter { level == "全部" || it.level == level }
                 .sortedBy { it.globalOrder }
+                .map { KnowledgeV2Repository.KnowledgeSearchHit(it) }
             else -> emptyList()
         }
     }
+    val fullTextCount = results.count { it.fullTextOnly }
+    val primaryCount = results.size - fullTextCount
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(colors.background).statusBarsPadding(),
@@ -253,16 +256,26 @@ private fun KnowledgeHome(
         if (filtering) {
             item {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (query.isBlank()) "筛选结果" else "搜索结果", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.text)
+                    Text(
+                        when {
+                            query.isBlank() -> "筛选结果"
+                            primaryCount == 0 && fullTextCount > 0 -> "全文命中"
+                            else -> "搜索结果"
+                        },
+                        fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.text,
+                    )
                     Spacer(Modifier.weight(1f))
-                    Text("${results.size} 条", fontSize = 11.5.sp, color = colors.text3)
+                    Text(
+                        if (fullTextCount > 0) "${results.size} 条 · 全文 $fullTextCount" else "${results.size} 条",
+                        fontSize = 11.5.sp, color = colors.text3,
+                    )
                 }
             }
             if (results.isEmpty()) {
                 item { EmptyCard(colors, "未找到相关知识点", "换个说法试试，比如「根与系数关系」「抛物线顶点」。") }
             } else {
-                items(results.take(80), key = { it.id }) { point ->
-                    KnowledgeRow(colors, point, onDetail)
+                items(results.take(80), key = { it.point.id }) { hit ->
+                    KnowledgeRow(colors, hit.point, hit.fullTextOnly, onDetail)
                 }
                 if (results.size > 80) {
                     item { Text("仅展示前 80 条，继续加筛选条件缩小范围。", fontSize = 11.5.sp, color = colors.text3) }
@@ -359,7 +372,7 @@ private fun TrackCard(colors: AppColors, track: String, onPath: (String) -> Unit
 }
 
 @Composable
-private fun KnowledgeRow(colors: AppColors, point: KnowledgePoint, onDetail: (String) -> Unit) {
+private fun KnowledgeRow(colors: AppColors, point: KnowledgePoint, fullTextOnly: Boolean = false, onDetail: (String) -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth().clickable { onDetail(point.id) },
         color = colors.surface,
@@ -376,6 +389,7 @@ private fun KnowledgeRow(colors: AppColors, point: KnowledgePoint, onDetail: (St
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Pill(point.grade, colors.primary, colors.primarySoft)
                 Pill(point.level, Color(0xFF6D28D9), Color(0xFFF5F3FF))
+                if (fullTextOnly) Pill("全文", colors.success, colors.successSoft)
                 if (point.status != "必学") Pill(point.status, colors.warning, colors.warningSoft)
             }
             Spacer(Modifier.height(6.dp))

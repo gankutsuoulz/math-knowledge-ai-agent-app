@@ -97,6 +97,71 @@ object KnowledgeV2Repository {
             .map { (stage, list) -> stage to (list.firstOrNull()?.stageName ?: stage) }
             .sortedBy { pair -> trackPoints(track).firstOrNull { it.stage == pair.first }?.stageOrder ?: 0 }
 
+    data class KnowledgeSearchHit(val point: KnowledgePoint, val fullTextOnly: Boolean = false)
+
+    data class KnowledgeSearchOutcome(val hits: List<KnowledgeSearchHit>, val fullTextCount: Int)
+
+    private val fullTextCache = mutableMapOf<String, String>()
+
+    private fun normalizeSearchText(value: String?): String =
+        (value ?: "").lowercase().replace(Regex("\\s+"), "")
+
+    /** 精讲/公式/备注拼成全文检索文本；只第一次访问时构建。 */
+    private fun fullTextOf(point: KnowledgePoint): String = fullTextCache.getOrPut(point.id) {
+        val rich = KnowledgeRichRepository.get(point.id)
+        buildString {
+            append(point.formula).append(' ').append(point.note).append(' ')
+            append(point.method.joinToString(" ")).append(' ')
+            append(point.scenario.joinToString(" ")).append(' ')
+            if (rich != null) {
+                append(rich.hook).append(' ')
+                rich.intro.forEach { append(it).append(' ') }
+                rich.sections.forEach { section ->
+                    append(section.title).append(' ')
+                    section.paras.forEach { append(it).append(' ') }
+                    if (section.formula.isNotBlank()) append(section.formula).append(' ')
+                }
+                rich.examples.forEach { example ->
+                    append(example.question).append(' ')
+                    example.analysis.forEach { append(it).append(' ') }
+                    example.solution.forEach { append(it).append(' ') }
+                    example.stepNotes.forEach { append(it).append(' ') }
+                    append(example.answer).append(' ')
+                    append(example.key).append(' ')
+                    append(example.variant).append(' ')
+                }
+                rich.pitfalls.forEach { append(it).append(' ') }
+                rich.selfCheck.forEach { append(it.q).append(' ').append(it.a).append(' ') }
+            }
+        }
+    }
+
+    private fun matchesFilters(point: KnowledgePoint, grade: String, level: String): Boolean =
+        point.status != "已删除" &&
+            (grade == "全部" || point.grade == grade) &&
+            (level == "全部" || point.level == level)
+
+    /**
+     * 普通搜索仍以名称/别名倒排为主；只有主命中太少（<5）时才补全文命中。
+     * 全文命中排在主命中之后，UI 用「全文」徽标区分。
+     */
+    fun searchWithFullText(query: String, grade: String = "全部", level: String = "全部"): KnowledgeSearchOutcome {
+        val primary = search(query, grade, level)
+        val normalized = normalizeSearchText(query)
+        if (normalized.length < 2 || primary.size >= 5) {
+            return KnowledgeSearchOutcome(primary.map { KnowledgeSearchHit(it) }, 0)
+        }
+        val primaryIds = primary.map { it.id }.toSet()
+        val extra = points.asSequence()
+            .filter { it.id !in primaryIds && matchesFilters(it, grade, level) }
+            .filter { fullTextOf(it).contains(normalized) }
+            .sortedWith(compareBy({ if (it.status == "必学") 0 else 1 }, { it.globalOrder }))
+            .take(20)
+            .toList()
+        val hits = primary.map { KnowledgeSearchHit(it) } + extra.map { KnowledgeSearchHit(it, fullTextOnly = true) }
+        return KnowledgeSearchOutcome(hits, extra.size)
+    }
+
     /** 与原型一致：精确 → 键包含/被包含（防短键噪声）→ 名称兜底。 */
     fun search(query: String, grade: String = "全部", level: String = "全部"): List<KnowledgePoint> {
         val q = query.trim().lowercase().replace(Regex("\\s+"), "")
